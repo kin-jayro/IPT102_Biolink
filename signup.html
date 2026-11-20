@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up — BioLink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/signup.css">
+    <link rel="stylesheet" href="css/toast.css">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="blob blob-one"></div>
+        <div class="blob blob-two"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="landing.html" class="logo">
+            <div class="logo-icon">B</div>
+            <span>BioLink</span>
+        </a>
+
+        <div class="login-text">
+            Already have an account?
+            <a href="login.html">Log in</a>
+        </div>
+    </nav>
+
+
+    <!-- Signup -->
+    <main class="signup-container">
+
+        <!-- Form Section -->
+        <section class="signup-card">
+
+            <div class="signup-header">
+                <div class="mobile-logo">B</div>
+
+                <h1>Create your BioLink</h1>
+
+                <p>
+                    Build your personal page and share everything
+                    with one simple link.
+                </p>
+            </div>
+
+
+            <form id="signupForm">
+
+                <!-- Profile Picture -->
+                <div class="profile-upload">
+
+                    <div class="avatar-preview" id="avatarPreview">
+                        <span id="avatarPlaceholder">+</span>
+                        <img id="avatarImage" src="" alt="Profile preview">
+                    </div>
+
+                    <div class="upload-info">
+                        <label for="profilePic" class="upload-button">
+                            Upload profile picture
+                        </label>
+
+                        <input type="file" id="profilePic" accept="image/png, image/jpeg, image/webp">
+
+                        <p>PNG, JPG or WEBP · Max 5MB</p>
+                    </div>
+
+                </div>
+
+
+                <!-- link -->
+                <div class="form-group">
+
+                    <label for="link">Link</label>
+
+                    <div class="username-input">
+                        <span>biolink.to/</span>
+
+                        <input type="text" id="link" name="link" placeholder="yourlink"
+                            required>
+                    </div>
+
+                    <div class="input-message" id="linkMessage">
+                        Your unique profile link
+                    </div>
+
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label for="username">Username</label>
+
+                    <div class="username-input">
+                        <input type="text" id="username" name="username" placeholder="yourname" autocomplete="username"
+                            required>
+                    </div>
+
+                    <div class="input-message" id="usernameMessage">
+                        Your unique BioLink username
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">Email address</label>
+
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password" id="password" name="password" placeholder="Create a password"
+                            autocomplete="new-password" required>
+
+                        <button type="button" class="show-password" data-target="password">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <span id="strengthFill"></span>
+                        </div>
+
+                        <span id="strengthText">
+                            Use at least 8 characters
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Confirm your password" autocomplete="new-password" required>
+
+                        <button type="button" class="show-password" data-target="confirmPassword">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <div class="input-message" id="passwordMessage"></div>
+
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="signup-button">
+                    <span>Create my BioLink</span>
+                    <span class="arrow">→</span>
+                </button>
+            </form>
+
+            <div id="otpSection" class="otp-section" style="display: none;">
+
+                <div class="otp-icon">
+                    ✉
+                </div>
+
+                <h2>Verify your email</h2>
+
+                <p>
+                    We sent a verification code to
+                    <strong id="otpEmail"></strong>
+                </p>
+
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                </div>
+
+                <button type="button" id="verifyOtpBtn">
+                    Verify email
+                </button>
+
+                <button type="button" id="resendOtpBtn" class="resend-btn">
+                    Resend code
+                </button>
+
+                <p id="otpMessage"></p>
+
+            </div>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <p class="login-bottom">
+                Already have an account?
+                <a href="login.html">Log in</a>
+            </p>
+
+        </section>
+
+
+        <!-- Preview Section -->
+        <section class="preview-section">
+
+            <div class="preview-content">
+
+                <span class="preview-label">
+                    YOUR PAGE
+                </span>
+
+                <h2>
+                    Your identity.<br>
+                    <span>One simple link.</span>
+                </h2>
+
+                <p>
+                    Create your BioLink and share your social
+                    profiles, websites, projects, and more.
+                </p>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/signup.js"></script>
+
+</body>
+
+</html>

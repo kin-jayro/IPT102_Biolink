@@ -1,0 +1,252 @@
+.page-view {
+    display: none;
+}
+
+.page-view.active {
+    display: block;
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.page-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #64748b;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.page-header p {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.settings-card {
+    max-width: 850px;
+    margin-bottom: 20px;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+}
+
+.settings-card-header {
+    margin-bottom: 24px;
+}
+
+.settings-card-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.settings-card-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.profile-settings {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.settings-avatar-wrapper {
+    position: relative;
+    width: 110px;
+    min-width: 110px;
+    height: 110px;
+}
+
+.settings-avatar,
+.settings-avatar-placeholder {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+}
+
+.settings-avatar {
+    display: none;
+    object-fit: cover;
+}
+
+.settings-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.avatar-edit-button {
+    position: absolute;
+    right: -12px;
+    bottom: -4px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #111827;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-info {
+    width: 100%;
+    max-width: 500px;
+}
+
+.profile-info > label,
+.settings-field > label {
+    display: block;
+    margin-bottom: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.username-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.username-input-wrapper:focus-within {
+    border-color: #2563eb;
+}
+
+.username-prefix {
+    padding-left: 13px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.username-input-wrapper input {
+    width: 100%;
+    padding: 12px 13px 12px 5px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.settings-message {
+    min-height: 18px;
+    margin: 7px 0 12px;
+    font-size: 12px;
+}
+
+.settings-primary-button {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 18px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.settings-primary-button:hover {
+    background: #1d4ed8;
+}
+
+.settings-primary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.password-settings {
+    max-width: 500px;
+}
+
+.settings-field {
+    margin-bottom: 16px;
+}
+
+.password-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.password-input-wrapper:focus-within {
+    border-color: #2563eb;
+}
+
+.password-input-wrapper input {
+    flex: 1;
+    padding: 12px 13px;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.password-toggle {
+    padding: 0 13px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-logout-button {
+    padding: 11px 18px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #dc2626;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.settings-logout-button:hover {
+    background: #fef2f2;
+}
+
+@media (max-width: 700px) {
+    .profile-settings {
+        flex-direction: column;
+    }
+
+    .profile-info {
+        max-width: none;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+}

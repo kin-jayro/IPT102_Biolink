@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log In — BioLink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/toast.css">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background">
+        <div class="blob blob-one"></div>
+        <div class="blob blob-two"></div>
+    </div>
+
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <a href="landing.html" class="logo">
+            <div class="logo-icon">B</div>
+            <span>BioLink</span>
+        </a>
+
+        <div class="signup-text">
+            Don't have an account?
+            <a href="signup.html">Sign up</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main -->
+    <main class="login-container">
+
+
+        <!-- Login Card -->
+        <section class="login-card">
+
+            <div class="login-header" id="login-header">
+
+                <div class="mobile-logo">
+                    B
+                </div>
+
+                <h1>Welcome back</h1>
+
+                <p>
+                    Log in to manage your BioLink page.
+                </p>
+
+            </div>
+
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <!-- Email -->
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <div class="password-label">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <a href="forgot-password.html">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <div class="password-wrapper">
+
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+
+                        <button type="button" id="showPassword" class="show-password">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-button">
+
+                    <span>Log in</span>
+
+                    <span class="arrow">
+                        →
+                    </span>
+
+                </button>
+
+            </form>
+
+
+
+            <div id="otpSection" class="otp-section" style="display: none;">
+
+                <div class="otp-icon">
+                    ✉
+                </div>
+
+                <h2>Verify your email</h2>
+
+                <p>
+                    We sent a verification code to
+                    <strong id="otpEmail"></strong>
+                </p>
+
+
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                </div>
+
+                <button type="button" id="verifyOtpBtn">
+                    Verify email
+                </button>
+
+                <button type="button" id="resendOtpBtn" class="resend-btn">
+                    Resend code
+                </button>
+
+                <p id="otpMessage"></p>
+
+            </div>
+            <!-- Divider -->
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+
+            <!-- Signup -->
+            <p class="signup-bottom">
+
+                Don't have a BioLink account?
+
+                <a href="signup.html">
+                    Create one
+                </a>
+
+            </p>
+
+        </section>
+
+
+        <!-- Preview -->
+        <section class="preview-section">
+
+            <div class="preview-content">
+
+                <span class="preview-label">
+                    YOUR BIO LINK
+                </span>
+
+                <h2>
+                    Everything you.<br>
+                    <span>All in one place.</span>
+                </h2>
+
+                <p>
+                    Share your social profiles, websites,
+                    projects, and everything else with one
+                    simple BioLink.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home — BioLink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/account_settings.css">
+    <link rel="stylesheet" href="css/biolink_edit.css">
+    <link rel="stylesheet" href="css/builder_appearance.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/load_page.css">
+    <link rel="stylesheet" href="css/toast.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Josefin+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Righteous&family=Satisfy&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- FULL SCREEN LOADING -->
+    <div id="pageLoadingOverlay" class="page-loading-overlay">
+
+        <!-- LOADING STATE -->
+        <div id="loadingState" class="loading-state">
+            <div class="loading-spinner"></div>
+            <h2>Loading BioLink</h2>
+            <p>Please wait while we prepare your dashboard...</p>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="errorState" class="error-state" hidden>
+            <div class="error-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h2>Something went wrong</h2>
+            <p id="loadingErrorMessage">
+                We couldn't retrieve your data. Please try again.
+            </p>
+
+            <button onclick="window.location.reload()">
+                <i class="fa-solid fa-rotate-right"></i>
+                Try Again
+            </button>
+        </div>
+
+    </div>
+
+    <div class="dashboard">
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Logo / Toggle -->
+            <div class="sidebar-top">
+
+                <a href="home.html" class="logo">
+
+                    <div class="logo-icon">
+                        B
+                    </div>
+
+                    <span class="logo-text">
+                        BioLink
+                    </span>
+
+                </a>
+
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Close sidebar" title="Close sidebar">
+
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+
+                </button>
+
+            </div>
+
+
+            <!-- Current User -->
+            <div class="user-section">
+
+                <div class="user-avatar">
+
+                    <img id="userAvatar" src="" alt="Profile picture">
+
+                    <span id="avatarPlaceholder">
+                        U
+                    </span>
+
+                </div>
+
+                <div class="user-info">
+
+                    <span class="user-name" id="userName">
+                        Your Name
+                    </span>
+
+                    <span class="user-email" id="userEmail">
+                        you@example.com
+                    </span>
+
+                </div>
+
+            </div>
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+
+                <a href="home.html" class="nav-item active" title="Home">
+
+                    <span class="nav-icon">
+
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9.5L12 3l9 6.5"></path>
+                            <path d="M5 10v10h14V10"></path>
+                            <path d="M9 20v-6h6v6"></path>
+                        </svg>
+
+                    </span>
+
+                    <span class="nav-label">
+                        Home
+                    </span>
+
+                </a>
+
+                <a href="#" class="nav-item" id="accSettings" title="Account">
+
+                    <span class="nav-icon">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+
+                        </svg>
+                    </span>
+
+                    <span class="nav-label">
+                        Account Settings
+                    </span>
+
+                </a>
+
+                <a href="#" class="nav-item" id="createBioLink" title="Create BioLink">
+
+                    <span class="nav-icon">
+
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
+
+                    </span>
+
+                    <span class="nav-label">
+                        Create BioLink
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- Bottom -->
+            <div class="sidebar-bottom">
+
+                <button class="logout-button" id="logoutButton" title="Log out">
+
+                    <span class="nav-icon">
+
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+
+                            <polyline points="16 17 21 12 16 7"></polyline>
+
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+
+                    </span>
+
+                    <span class="nav-label">
+                        Log out
+                    </span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="logout-toast" id="logoutToast">
+            <div class="logout-toast-content">
+                <div class="logout-toast-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                </div>
+
+                <div class="logout-toast-text">
+                    <strong>Log out?</strong>
+                    <span>Are you sure you want to log out?</span>
+                </div>
+
+                <div class="logout-toast-actions">
+                    <button id="cancelLogout">No</button>
+                    <button id="confirmLogout">Yes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================== -->
+
+        <main class="main-content">
+            <!-- Open Sidebar Button -->
+            <button class="open-sidebar" id="openSidebar" aria-label="Open sidebar" title="Open sidebar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- HOME VIEW -->
+            <section class="page-view active" id="homeView">
+                <div class="page-header">
+                    <span class="page-eyebrow">DASHBOARD</span>
+                    <h1>Welcome back, <span id="dashboardName">User</span>!</h1>
+                    <p>Manage your BioLink and account from here.</p>
+                </div>
+
+                <div class="dashboard-content">
+
+                    <!-- STAT CARDS -->
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span>Total Clicks</span>
+                                <span class="stat-icon">↗</span>
+                            </div>
+
+                            <strong id="totalClicks">0</strong>
+
+                            <div class="stat-change positive">
+                                ↑ <span id="clickGrowth">0%</span>
+                                <span>vs last week</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span>Profile Views</span>
+                                <span class="stat-icon">◉</span>
+                            </div>
+
+                            <strong id="profileViews">0</strong>
+
+                            <div class="stat-change positive">
+                                ↑ <span id="viewGrowth">0%</span>
+                                <span>vs last week</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-card-top">
+                                <span>Engagement</span>
+                                <span class="stat-icon">%</span>
+                            </div>
+
+                            <strong id="engagementRate">0%</strong>
+
+                            <div class="stat-change positive">
+                                ↑ <span id="engagementGrowth">0%</span>
+                                <span>vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ANALYTICS + AI -->
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card traffic-card">
+                            <div class="card-header">
+                                <div>
+                                    <h2>Traffic Overview</h2>
+                                    <p>Your BioLink activity over the last 7 days.</p>
+                                </div>
+                                <select id="analyticsPeriod">
+                                    <option value="7">Last 7 days</option>
+                                    <option value="30">Last 30 days</option>
+                                    <option value="90">Last 90 days</option>
+                                </select>
+                            </div>
+                            <div class="chart-placeholder" id="trafficChart">
+                                <div class="chart-empty">
+                                    <span>Analytics will appear here</span>
+                                </div>
+                            </div>
+
+                        </div>
+                        <!-- AI INSIGHTS -->
+                        <div class="dashboard-card ai-card">
+
+                            <div class="card-header">
+                                <div class="ai-title">
+                                    <span class="ai-icon">✦</span>
+
+                                    <div>
+                                        <h2>AI Insights</h2>
+                                        <p>Personalized insights from your analytics.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-insight" id="aiInsight">
+                                <div class="insight-icon">
+                                    ✨
+                                </div>
+                                <div>
+                                    <strong>Your insights will appear here</strong>
+                                    <p>
+                                        Once your BioLink receives enough traffic,
+                                        we'll analyze your data and show useful
+                                        patterns and recommendations.
+                                    </p>
+                                </div>
+                            </div>
+                            <button class="text-button" id="viewInsightsButton">
+                                View all insights →
+                            </button>
+                        </div>
+                    </div>
+                    <!-- BIOLINK -->
+                    <div class="dashboard-card links-card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Your BioLink</h2>
+                                <p>Manage your public profile and links.</p>
+                            </div>
+                        </div>
+                        <!-- PROFILE -->
+                        <div class="profile-link-preview">
+                            <div class="profile-link-avatar">
+                                <img id="dashboardProfileAvatar" src="" alt="">
+                                <span id="dashboardProfilePlaceholder">U</span>
+                            </div>
+                            <div class="profile-link-info">
+                                <strong id="dashboardProfileName">
+                                    Your Name
+                                </strong>
+                                <span id="dashboardProfileLink">
+                                    biolink.to/yourname
+                                </span>
+                            </div>
+                            <a id="viewProfileButton" class="view-profile-button">
+                                View Profile
+                            </a>
+                        </div>
+                        <!-- LINKS -->
+                        <div class="dashboard-links-section">
+
+                            <div class="links-section-header">
+
+                                <div>
+                                    <h3>Links</h3>
+                                    <p>Your most recent BioLink links.</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-link-list" id="dashboardLinkList">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACCOUNT SETTINGS VIEW -->
+            <section class="page-view" id="settingsView">
+                <div class="page-header">
+                    <span class="page-eyebrow">ACCOUNT</span>
+                    <h1>Account Settings</h1>
+                    <p>Manage your profile and account preferences.</p>
+                </div>
+
+                <!-- PROFILE -->
+                <div class="settings-content">
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <div>
+                                <h2>Profile</h2>
+                                <p>Update your public BioLink profile.</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-settings">
+                            <div class="settings-avatar-wrapper">
+                                <img id="settingsAvatar" class="settings-avatar" src="" alt="Profile picture">
+
+                                <div id="settingsAvatarPlaceholder" class="settings-avatar-placeholder">
+                                    U
+                                </div>
+
+                                <label for="settingsProfilePic" class="avatar-edit-button">
+                                    Change
+                                </label>
+
+                                <input type="file" id="settingsProfilePic" accept="image/*" hidden>
+                            </div>
+
+
+                            <div class="profile-info">
+                                <label for="settingsLink">
+                                    Bio Link
+                                </label>
+
+                                <div class="username-input-wrapper">
+                                    <span class="username-prefix">biolink.to/</span>
+                                    <input type="text" id="settingsLink" placeholder="yourlink">
+                                </div>
+
+
+                                <div class="input-message" id="linkMessage">
+                                    Your unique profile link
+                                </div>
+
+                                <label for="settingsUsername">
+                                    Username
+                                </label>
+
+                                <div class="username-input-wrapper">
+                                    <span class="username-prefix">@</span>
+
+                                    <input type="text" id="settingsUsername" placeholder="yourname"
+                                        autocomplete="username">
+                                </div>
+
+                                <div class="input-message" id="usernameMessage">
+                                    Your unique BioLink username
+                                </div>
+
+                                <label for="settingsEmail">
+                                    Email Address
+                                </label>
+
+                                <div class="username-input-wrapper">
+                                    <input type="text" id="settingsEmail" placeholder="email" disabled>
+                                </div>
+
+                                <button type="button" class="settings-primary-button" id="saveProfileButton">
+                                    Save Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <div>
+                                <h2>Password</h2>
+                                <p>Change your account password.</p>
+                            </div>
+                        </div>
+
+                        <div class="password-settings">
+                            <div class="settings-field">
+                                <label for="newPassword">
+                                    New Password
+                                </label>
+
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="newPassword" placeholder="Enter new password"
+                                        autocomplete="new-password">
+
+                                    <button id="showNewPassword" type="button" class="password-toggle"
+                                        data-target="newPassword">
+                                        Show
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="settings-field">
+                                <label for="confirmNewPassword">
+                                    Confirm New Password
+                                </label>
+
+                                <div class="password-input-wrapper">
+                                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password"
+                                        autocomplete="new-password">
+
+                                    <button id="showConfirmNewPassword" type="button" class="password-toggle"
+                                        data-target="confirmNewPassword">
+                                        Show
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p id="passwordChangeMessage" class="settings-message"></p>
+
+                            <button type="button" class="settings-primary-button" id="changePasswordButton">
+                                Change Password
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ACCOUNT -->
+                    <div class="settings-card">
+                        <div class="settings-card-header">
+                            <div>
+                                <h2>Account</h2>
+                                <p>Manage your current session.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="settings-logout-button" id="settingsLogoutButton">
+                            Log Out
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- CREATE BIOLINK VIEW -->
+            <section class="page-view" id="createBioLinkView">
+                <div class="page-header">
+                    <span class="page-eyebrow">BIOLINK BUILDER</span>
+                    <h1>Create your BioLink</h1>
+                    <p>Build and customize your personal BioLink page.</p>
+                </div>
+
+                <div class="builder-tabs">
+                    <button type="button" class="builder-tab active" id="contentTabBtn">
+                        <span>Content</span>
+                    </button>
+
+                    <button type="button" class="builder-tab" id="appearanceTabBtn">
+                        <span>Appearance</span>
+                    </button>
+                </div>
+                <div class="builder-layout">
+
+                    <div class="builder-tab-layout">
+                        <div class="builder-tab-content active" id="contentTab">
+                            <div class="builder-editor">
+
+                                <!-- PROFILE -->
+                                <div class="builder-card">
+
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Header</h2>
+                                            <p>Customize how your profile appears.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="builder-profile">
+
+                                        <div class="settings-avatar-wrapper">
+                                            <img id="builderAvatar" class="settings-avatar" src=""
+                                                alt="Profile picture">
+
+                                            <div id="builderAvatarPlaceholder" class="settings-avatar-placeholder">
+                                                U
+                                            </div>
+
+                                            <label for="builderAvatarProfilePic" class="avatar-edit-button">
+                                                Change
+                                            </label>
+
+                                            <input type="file" id="builderAvatarProfilePic" accept="image/*" hidden>
+                                        </div>
+
+
+                                        <div class="builder-fields">
+
+                                            <div class="builder-field">
+                                                <label for="builderName">
+                                                    Display Name
+                                                </label>
+
+                                                <input type="text" id="builderName" placeholder="Your Name">
+                                            </div>
+
+                                            <div class="builder-field">
+                                                <label for="builderBio">
+                                                    Bio
+                                                </label>
+
+                                                <textarea id="builderBio" maxlength="160"
+                                                    placeholder="Tell people about yourself..."></textarea>
+
+                                                <span class="character-count">
+                                                    <span id="bioCharacterCount">0</span>/160
+                                                </span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <!-- SAVE -->
+                                    <div class="builder-actions">
+
+                                        <button type="button" class="builder-save-button" id="saveBioLinkButton">
+                                            Save BioLink
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- LINKS -->
+                                <div class="builder-card">
+
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Links</h2>
+                                            <p>Add the links you want visitors to see.</p>
+                                        </div>
+
+                                        <div type="button" class="builder-add-button" id="addLinkHeaderButton">
+                                            + Add Links
+                                        </div>
+
+                                    </div>
+
+                                    <div id="builderLinks">
+
+                                        <div class="builder-empty">
+                                            <strong>No links yet</strong>
+                                            <p>
+                                                Add your first link to your BioLink.
+                                            </p>
+
+                                            <button type="button" id="emptyAddLinkButton">
+                                                + Add Link
+                                            </button>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- SOCIALS -->
+                                <div class="builder-card">
+
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Social Links</h2>
+                                            <p>Connect your social media accounts.</p>
+                                        </div>
+
+                                        <div type="button" class="builder-add-button" id="addSocialAccButton">
+                                            + Add Social Account
+                                        </div>
+                                    </div>
+                                    <div id="socialLinks">
+                                        <div class="builder-empty">
+                                            <strong>No links yet</strong>
+                                            <p>
+                                                Add your first link to your BioLink.
+                                            </p>
+
+                                            <button type="button" id="emptyAddSocialLinkButton">
+                                                + Add Social Link
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="builder-tab-content" id="appearanceTab">
+                            <div class="builder-editor">
+                                <!-- PAGE BACKGROUND -->
+                                <!-- CHATBOT AUTO UI -->
+
+                                <div id="chatbotAutoUI" style="
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f8fbff, #eff6ff);
+">
+                                    <div style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    ">
+                                        <div>
+                                            <span style="
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                color: #2563eb;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                margin-bottom: 8px;
+            ">
+                                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                                AI POWERED
+                                            </span>
+                                            <h2
+                                                style="font-size: 20px; font-weight: 700; color: #111827; margin: 0 0 6px;">
+                                                Chatbot Auto UI
+                                            </h2>
+                                            <p style="font-size: 13px; color: #64748b; margin: 0;">
+                                                Let AI design and customize your BioLink appearance.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div style="
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        margin-bottom: 16px;
+    ">
+                                        <div style="
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 10px;
+            font-size: 17px;
+        ">
+                                            <i class="fa-solid fa-robot"></i>
+                                        </div>
+                                        <div>
+                                            <strong
+                                                style="display: block; font-size: 13px; color: #1f2937; margin-bottom: 5px;">
+                                                Your AI Design Assistant
+                                            </strong>
+                                            <p style="font-size: 12px; color: #6b7280; line-height: 1.6; margin: 0;">
+                                                Describe the design you want, and let AI automatically adjust your
+                                                background, colors, typography, and link styles.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div style="position: relative;">
+                                        <textarea id="chatbotAutoUIPrompt"
+                                            placeholder="Describe your ideal BioLink design... e.g. Create a minimalist dark theme with purple gradients and rounded links."
+                                            style="
+                width: 100%;
+                min-height: 105px;
+                resize: vertical;
+                padding: 14px;
+                border: 1px solid #d1d5db;
+                border-radius: 12px;
+                background: #ffffff;
+                color: #1f2937;
+                font-family: inherit;
+                font-size: 13px;
+                line-height: 1.6;
+                outline: none;
+                box-sizing: border-box;
+            "></textarea>
+                                    </div>
+                                    <button type="button" id="generateChatbotUI" style="
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 12px;
+        padding: 13px 18px;
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        opacity: 1;
+    ">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        Generate Design
+                                    </button>
+                                    <p style="font-size: 11px; color: #94a3b8; text-align: center; margin: 12px 0 0;">
+                                        AI-generated changes will be previewed before you save them.
+                                    </p>
+                                </div>
+                                <div class="builder-card" style="margin-top: 20px;">
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Page Background</h2>
+                                            <p>Customize the background of your BioLink page.</p>
+                                        </div>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="backgroundType">Background Type</label>
+                                        <select id="backgroundType">
+                                            <option value="solid">Solid Color</option>
+                                            <option value="gradient">Gradient</option>
+                                            <option value="image">Background Image</option>
+                                        </select>
+                                    </div>
+                                    <div class="builder-field" id="solidBackgroundControl">
+                                        <label for="backgroundColor">Background Color</label>
+                                        <input type="color" id="backgroundColor" value="#ffffff">
+                                        <label for="backgroundOpacity">Background Opacity</label>
+                                        <input type="range" id="backgroundOpacity" min="0" max="100" value="100">
+                                        <span id="backgroundOpacityValue">100%</span>
+                                    </div>
+                                    <div class="builder-field" id="gradientBackgroundControl" hidden>
+                                        <label>Gradient Colors</label>
+                                        <div class="appearance-color-group">
+                                            <input type="color" id="gradientColor1" value="#2563eb">
+                                            <input type="color" id="gradientColor2" value="#9333ea">
+                                        </div>
+                                        <div class="appearance-color-group">
+                                            <div class="builder-field">
+                                                <label for="gradientColor1Opacity">First Color Opacity</label>
+                                                <input type="range" id="gradientColor1Opacity" min="0" max="100"
+                                                    value="100">
+                                                <span id="gradientColor1OpacityValue">100%</span>
+                                            </div>
+                                            <div class="builder-field">
+                                                <label for="gradientColor2Opacity">Second Color Opacity</label>
+                                                <input type="range" id="gradientColor2Opacity" min="0" max="100"
+                                                    value="100">
+                                                <span id="gradientColor2OpacityValue">100%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="builder-field" id="imageBackgroundControl" hidden>
+                                        <label for="backgroundImage">Background Image URL</label>
+                                        <input type="url" id="backgroundImage"
+                                            placeholder="https://example.com/image.jpg">
+                                        <span class="input-message">Enter a direct image URL.</span>
+                                    </div>
+                                    <div class="builder-field" id="backgroundImageOptions" hidden>
+                                        <label for="backgroundImageSize">Image Size</label>
+                                        <select id="backgroundImageSize">
+                                            <option value="cover">Cover</option>
+                                            <option value="contain">Contain</option>
+                                            <option value="auto">Original Size</option>
+                                        </select>
+                                        <label for="backgroundImagePosition">Image Position</label>
+                                        <select id="backgroundImagePosition">
+                                            <option value="center">Center</option>
+                                            <option value="top">Top</option>
+                                            <option value="bottom">Bottom</option>
+                                            <option value="left">Left</option>
+                                            <option value="right">Right</option>
+                                        </select>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="backgroundImgOpacity">Background Opacity</label>
+                                        <input type="range" id="backgroundImgOpacity" min="0" max="100" value="100">
+                                        <span id="backgroundImgOpacityValue">100%</span>
+                                    </div>
+
+                                </div>
+                                <!-- LINK APPEARANCE -->
+                                <div class="builder-card">
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Link Appearance</h2>
+                                            <p>Customize the appearance of your link buttons.</p>
+                                        </div>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="linkBackgroundColor">Link Background</label>
+                                        <input type="color" id="linkBackgroundColor" value="#ffffff">
+                                        <label for="linkBackgroundOpacity">Background Opacity</label>
+                                        <input type="range" id="linkBackgroundOpacity" min="0" max="100" value="100">
+                                        <span id="linkBackgroundOpacityValue">100%</span>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="linkBorderColor">Link Border Color</label>
+                                        <input type="color" id="linkBorderColor" value="#e5e7eb">
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="linkBorderWidth">Border Thickness</label>
+                                        <input type="range" id="linkBorderWidth" min="0" max="5" value="1">
+                                        <span id="linkBorderWidthValue">1px</span>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="linkBorderRadius">Border Radius</label>
+                                        <input type="range" id="linkBorderRadius" min="0" max="40" value="12">
+                                        <span id="linkBorderRadiusValue">12px</span>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="linkTextColor">Link Text Color</label>
+                                        <input type="color" id="linkTextColor" value="#374151">
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="linkIconColor">Link Icon Color</label>
+                                        <input type="color" id="linkIconColor" value="#374151">
+                                    </div>
+                                </div>
+                                <!-- TYPOGRAPHY -->
+                                <div class="builder-card">
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Typography</h2>
+                                            <p>Customize your page fonts and text colors.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="builder-field">
+                                        <label for="appearanceFont">Font Family</label>
+                                        <select id="appearanceFont">
+                                            <optgroup label="Modern & Minimal">
+                                                <option value="Inter">Inter</option>
+                                                <option value="Roboto">Roboto</option>
+                                                <option value="Montserrat">Montserrat</option>
+                                                <option value="Outfit">Outfit</option>
+                                                <option value="Manrope">Manrope</option>
+                                                <option value="DM Sans">DM Sans</option>
+                                                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+                                                <option value="Space Grotesk">Space Grotesk</option>
+                                            </optgroup>
+                                            <optgroup label="Elegant & Luxury">
+                                                <option value="Playfair Display">Playfair Display</option>
+                                                <option value="Cormorant Garamond">Cormorant Garamond</option>
+                                                <option value="Cinzel">Cinzel</option>
+                                                <option value="Libre Baskerville">Libre Baskerville</option>
+                                                <option value="Bodoni Moda">Bodoni Moda</option>
+                                                <option value="DM Serif Display">DM Serif Display</option>
+                                            </optgroup>
+                                            <optgroup label="Creative & Unique">
+                                                <option value="Poppins">Poppins</option>
+                                                <option value="Josefin Sans">Josefin Sans</option>
+                                                <option value="Syne">Syne</option>
+                                                <option value="Unbounded">Unbounded</option>
+                                                <option value="Righteous">Righteous</option>
+                                                <option value="Bebas Neue">Bebas Neue</option>
+                                                <option value="Comfortaa">Comfortaa</option>
+                                                <option value="Quicksand">Quicksand</option>
+                                            </optgroup>
+                                            <optgroup label="Handwritten">
+                                                <option value="Caveat">Caveat</option>
+                                                <option value="Dancing Script">Dancing Script</option>
+                                                <option value="Pacifico">Pacifico</option>
+                                                <option value="Satisfy">Satisfy</option>
+                                            </optgroup>
+                                            <optgroup label="Classic">
+                                                <option value="Arial">Arial</option>
+                                                <option value="Georgia">Georgia</option>
+                                                <option value="Times New Roman">Times New Roman</option>
+                                                <option value="Courier New">Courier New</option>
+                                            </optgroup>
+                                        </select>
+                                    </div>
+
+                                    <div class="builder-field">
+                                        <label for="appearanceTextColor">Profile Text Color</label>
+                                        <input type="color" id="appearanceTextColor" value="#111827">
+                                    </div>
+                                </div>
+                                <!-- PROFILE IMAGE -->
+                                <div class="builder-card">
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Profile Image</h2>
+                                            <p>Customize your profile picture border.</p>
+                                        </div>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="avatarBorderColor">Image Border Color</label>
+                                        <input type="color" id="avatarBorderColor" value="#2563eb">
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="avatarBorderWidth">Image Border Thickness</label>
+                                        <input type="range" id="avatarBorderWidth" min="0" max="10" value="0">
+                                        <span id="avatarBorderWidthValue">0px</span>
+                                    </div>
+                                </div>
+                                <!-- SOCIAL ICONS -->
+                                <div class="builder-card">
+                                    <div class="builder-card-header">
+                                        <div>
+                                            <h2>Social Icons</h2>
+                                            <p>Customize your social media icons.</p>
+                                        </div>
+                                    </div>
+                                    <div class="builder-field">
+                                        <label for="socialIconColor">Icon Color</label>
+                                        <input type="color" id="socialIconColor" value="#2563eb">
+                                        <label for="socialIconOpacity">Background Opacity</label>
+                                        <input type="range" id="socialIconOpacity" min="0" max="100" value="100">
+                                        <span id="socialIconOpacityValue">100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="builder-save-button" id="saveAppearance">
+                                Save Appearance
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- LIVE PREVIEW -->
+                    <div class="builder-preview-wrapper">
+
+                        <div class="preview-label">
+                            LIVE PREVIEW
+                        </div>
+
+                        <div class="biolink-preview" id="previewCard">
+
+                            <div class="preview-profile">
+
+                                <div class="preview-avatar">
+                                    <img id="previewAvatar" src="" alt="Profile picture">
+
+                                    <span id="previewAvatarPlaceholder">
+                                        U
+                                    </span>
+                                </div>
+
+                                <h2 id="previewName">
+                                    Your Name
+                                </h2>
+
+                                <span id="previewUsername">
+                                    @username
+                                </span>
+
+                                <p id="previewBio">
+                                    Your bio will appear here.
+                                </p>
+
+                            </div>
+
+                            <div class="preview-socials" id="previewSocials"></div>
+                            <div class="preview-links" id="previewLinks"></div>
+                            <div class="preview-brand" id="previewBrand">
+                                BioLink
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+        </main>
+
+    </div>
+
+    <!-- ADD LINK MODAL -->
+    <div class="modal-overlay" id="linkModalOverlay">
+
+        <div class="modal" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+
+            <!-- HEADER -->
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="linkModalTitle">
+                        Add Link
+                    </h2>
+
+                    <p class="modal-subtitle">
+                        Add a link to your BioLink page.
+                    </p>
+                </div>
+
+                <button type="button" class="modal-close" id="closeLinkModal" aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+            <!-- FORM -->
+            <form id="linkForm">
+
+                <div class="modal-body">
+                    <div class="modal-form">
+
+                        <!-- LINK TITLE -->
+                        <div class="modal-field">
+                            <label for="linkTitle">
+                                Link Title
+                            </label>
+
+                            <input type="text" id="linkTitle" name="title" placeholder="e.g. My Portfolio"
+                                maxlength="60" required>
+                        </div>
+
+                        <!-- LINK URL -->
+                        <div class="modal-field">
+                            <label for="linkUrl">
+                                Destination URL
+                            </label>
+
+                            <input type="url" id="linkUrl" name="url" placeholder="https://example.com" required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer">
+
+                    <button type="button" class="modal-btn modal-btn-secondary" id="cancelLinkModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="modal-btn modal-btn-primary" id="saveLinkButton">
+                        Save Link
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="socialAccModalOverlay">
+
+        <div class="modal" id="socialAccModal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+
+            <!-- HEADER -->
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="socialAccModalTitle">
+                        Add Link
+                    </h2>
+
+                    <p class="modal-subtitle">
+                        Add a link to your BioLink page.
+                    </p>
+                </div>
+
+                <button type="button" class="modal-close" id="closeSocialAccModal" aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+            <!-- FORM -->
+            <form id="accForm">
+
+                <div class="modal-body">
+                    <div class="modal-form">
+
+                        <!-- LINK URL -->
+                        <div class="modal-field">
+                            <label for="socialAccUrl">
+                                Destination URL
+                            </label>
+
+                            <input type="url" id="socialAccUrl" name="url" placeholder="https://example.com" required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer">
+
+                    <button type="button" class="modal-btn modal-btn-secondary" id="cancelSocModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="modal-btn modal-btn-primary" id="saveSocButton">
+                        Save Link
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="deleteModalOverlay">
+
+        <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="deleteModalTitle">
+                        Remove Link
+                    </h2>
+
+                    <p class="modal-subtitle" id="deleteModalMessage">
+                        This link will be permanently removed from your BioLink.
+                    </p>
+                </div>
+
+                <button type="button" class="modal-close" id="closeDeleteModal" aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button" class="modal-btn modal-btn-secondary" id="cancelDeleteModal">
+                    Cancel
+                </button>
+
+                <button type="button" class="modal-btn modal-btn-danger" id="confirmDeleteModal">
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <div id="loadingToast" class="toast">
+        <span id="loadingToastMessage"></span>
+        <div class="loadingToastBar">
+            <div id="loadingToastProgress"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/data_retrieve.js"></script>
+    <script type="module" src="js/load_page.js"></script>
+    <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/account_settings.js"></script>
+    <script type="module" src="js/biolink_edit.js"></script>
+    <script type="module" src="js/biolink_edit_appearance.js"></script>
+
+
+</body>
+
+</html>

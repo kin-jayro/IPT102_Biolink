@@ -1,0 +1,242 @@
+/* TAB BUTTON CONTAINER */
+.builder-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px;
+    margin-bottom: 24px;
+
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+#previewCard {
+    position: relative;
+    isolation: isolate;
+}
+#previewCard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--preview-bg-image);
+    background-size: cover;
+    background-position: center;
+    opacity: var(--background-img-opacity, 1);
+    z-index: -1;
+    border-radius: inherit;
+}
+/* TAB BUTTONS */
+.builder-tab {
+    position: relative;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #64748b;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+/* HOVER */
+.builder-tab:hover:not(.active) {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+/* ACTIVE TAB */
+.builder-tab.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+
+    box-shadow: 0 3px 8px rgb(37 99 235 / 20%);
+}
+
+/* BUTTON PRESS */
+.builder-tab:active {
+    transform: scale(0.97);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+.builder-tab:focus-visible {
+    outline: 3px solid rgb(59 130 246 / 35%);
+    outline-offset: 3px;
+}
+
+/* TAB CONTENT LAYOUT */
+.builder-tab-layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+}
+
+/* HIDDEN TAB PANELS */
+.builder-tab-content {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-width: 0;
+    display: none;
+
+
+    transform: translateY(12px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s linear 0.25s;
+}
+
+/* ACTIVE TAB PANEL */
+.builder-tab-content.active {
+    visibility: visible;
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s;
+}
+
+.appearance-color-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.appearance-color-group input[type="color"] {
+    width: 55px;
+    height: 42px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+.builder-field {
+display: flex;
+flex-direction: column;
+gap: 9px;
+width: 100%;
+margin-bottom: 20px;
+}
+.builder-field:last-child {
+margin-bottom: 0;
+}
+.builder-field label {
+font-size: 13px;
+font-weight: 600;
+color: #374151;
+}
+.builder-field input:not([type="color"]):not([type="range"]),
+.builder-field select {
+width: 100%;
+height: 44px;
+padding: 0 13px;
+border: 1px solid #e5e7eb;
+border-radius: 9px;
+background: #ffffff;
+color: #374151;
+font-family: inherit;
+font-size: 13px;
+outline: none;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.builder-field input:focus,
+.builder-field select:focus {
+border-color: #3b82f6;
+box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+.builder-field input[type="color"] {
+width: 100%;
+height: 44px;
+padding: 4px;
+border: 1px solid #e5e7eb;
+border-radius: 9px;
+background: #ffffff;
+cursor: pointer;
+}
+.builder-field input[type="range"] {
+width: 100%;
+height: 6px;
+margin: 10px 0;
+accent-color: #3b82f6;
+cursor: pointer;
+}
+.builder-field span {
+font-size: 12px;
+font-weight: 600;
+color: #6b7280;
+}
+.appearance-color-group {
+display: flex;
+gap: 12px;
+width: 100%;
+}
+.appearance-color-group input[type="color"] {
+flex: 1;
+min-width: 0;
+}
+.builder-field .input-message {
+font-size: 11px;
+color: #9ca3af;
+font-weight: 400;
+}
+.builder-field[hidden] {
+display: none !important;
+}
+
+.builder-field input[type="color"] {
+    width: 25%;
+    height: 42px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.builder-field input[type="range"] {
+    width: 25%;
+    cursor: pointer;
+}
+
+.builder-field select {
+    width: 25%;
+}
+
+.builder-field[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .builder-tabs {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .builder-tab {
+        flex: 1;
+        padding: 11px 12px;
+        text-align: center;
+    }
+
+    .appearance-actions {
+        flex-direction: column-reverse;
+    }
+
+    .appearance-actions button {
+        width: 100%;
+    }
+}
