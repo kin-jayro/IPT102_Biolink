@@ -1,614 +1,322 @@
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 :root {
     --blue: #2563eb;
     --blue-light: #eff6ff;
     --blue-hover: #dbeafe;
-
     --text: #111827;
     --muted: #6b7280;
-
     --border: #e5e7eb;
     --white: #ffffff;
-
     --sidebar-width: 260px;
     --sidebar-closed-width: 76px;
 }
-
 body {
     font-family: "Inter", sans-serif;
-
     background: #f8fafc;
-
     color: var(--text);
-
     min-height: 100vh;
-
     overflow-x: hidden;
 }
-
-
-/* =========================
-   DASHBOARD
-========================= */
-
-.dashboard {
-    min-height: 100vh;
-}
-
-
-/* =========================
-   SIDEBAR
-========================= */
-
+/* ========================= DASHBOARD ========================= */
+.dashboard { min-height: 100vh; }
+/* ========================= SIDEBAR ========================= */
 .sidebar {
     position: fixed;
-
     left: 0;
     top: 0;
     bottom: 0;
-
     width: var(--sidebar-width);
-
     display: flex;
     flex-direction: column;
-
     padding: 20px 14px;
-
-    background:
-        rgba(255, 255, 255, 0.97);
-
-    border-right:
-        1px solid var(--border);
-
+    background: rgba(255, 255, 255, 0.97);
+    border-right: 1px solid var(--border);
     z-index: 100;
-
-    transition:
-        width 0.25s ease,
-        transform 0.25s ease;
+    transition: width 0.25s ease, transform 0.25s ease;
 }
-
-
-/* =========================
-   SIDEBAR TOP
-========================= */
-
+/* ========================= SIDEBAR TOP ========================= */
 .sidebar-top {
     height: 48px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     margin-bottom: 15px;
 }
-
-
-/* =========================
-   LOGO
-========================= */
-
+/* ========================= LOGO ========================= */
 .logo {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     padding-left: 7px;
-
     color: var(--text);
-
     text-decoration: none;
-
     font-size: 21px;
-
     font-weight: 800;
-
     min-width: 0;
 }
-
 .logo-icon {
     width: 36px;
     height: 36px;
-
     flex-shrink: 0;
-
     border-radius: 10px;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     color: white;
-
-    background:
-        linear-gradient(135deg,
-            #2563eb,
-            #60a5fa);
-
-    box-shadow:
-        0 6px 16px rgba(37, 99, 235, 0.22);
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
 }
-
 .logo-text {
     white-space: nowrap;
-
-    transition:
-        opacity 0.15s ease,
-        width 0.25s ease;
+    transition: opacity 0.15s ease, width 0.25s ease;
 }
-
-
-/* =========================
-   SIDEBAR TOGGLE
-========================= */
-
+/* ========================= SIDEBAR TOGGLE ========================= */
 .sidebar-toggle {
     width: 32px;
     height: 32px;
-
     flex-shrink: 0;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     border: none;
-
     border-radius: 8px;
-
     background: transparent;
-
     color: #6b7280;
-
     cursor: pointer;
-
-    transition:
-        background 0.2s,
-        color 0.2s;
+    transition: background 0.2s, color 0.2s;
 }
-
 .sidebar-toggle:hover {
     background: #f1f5f9;
-
     color: var(--text);
 }
-
-
-/* =========================
-   USER
-========================= */
-
+/* ========================= USER ========================= */
 .user-section {
     display: flex;
-
     align-items: center;
-
     gap: 11px;
-
     padding: 12px 10px;
-
     margin-bottom: 18px;
-
     border-radius: 12px;
-
     background: #f8fafc;
-
     border: 1px solid #f1f5f9;
-
     min-width: 0;
-
-    transition:
-        padding 0.25s ease;
+    transition: padding 0.25s ease;
 }
-
 .user-avatar {
     width: 42px;
     height: 42px;
-
     flex-shrink: 0;
-
     border-radius: 50%;
-
     overflow: hidden;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
-    background:
-        linear-gradient(135deg,
-            #2563eb,
-            #60a5fa);
-
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
     color: white;
-
     font-size: 14px;
-
     font-weight: 700;
 }
-
 .user-avatar img {
     display: none;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
 }
-
 .user-info {
     min-width: 0;
-
     display: flex;
-
     flex-direction: column;
-
     gap: 3px;
-
-    transition:
-        opacity 0.15s ease;
+    transition: opacity 0.15s ease;
 }
-
 .user-name {
     font-size: 13px;
-
     font-weight: 600;
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
 }
-
 .user-email {
     color: var(--muted);
-
     font-size: 10px;
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
 }
-
-
-/* =========================
-   NAVIGATION
-========================= */
-
+/* ========================= NAVIGATION ========================= */
 .sidebar-nav {
     display: flex;
-
     flex-direction: column;
-
     gap: 5px;
 }
-
 .nav-item {
     height: 45px;
-
     padding: 0 12px;
-
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     border-radius: 10px;
-
     color: #6b7280;
-
     text-decoration: none;
-
     font-size: 13px;
-
     font-weight: 500;
-
-    transition:
-        background 0.2s,
-        color 0.2s,
-        transform 0.2s,
-        padding 0.25s ease;
+    transition: background 0.2s, color 0.2s, transform 0.2s, padding 0.25s ease;
 }
-
 .nav-item:hover {
     background: #f8fafc;
-
     color: var(--text);
 }
-
 .nav-item.active {
     background: var(--blue-light);
-
     color: var(--blue);
-
     font-weight: 600;
 }
-
-.nav-item:active {
-    transform: scale(0.98);
-}
-
+.nav-item:active { transform: scale(0.98); }
 .nav-icon {
     width: 20px;
     height: 20px;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
 }
-
 .nav-label {
     white-space: nowrap;
-
-    transition:
-        opacity 0.15s ease;
+    transition: opacity 0.15s ease;
 }
-
-
-/* =========================
-   BOTTOM
-========================= */
-
+/* ========================= BOTTOM ========================= */
 .sidebar-bottom {
     margin-top: auto;
-
     padding-top: 15px;
-
     border-top: 1px solid var(--border);
 }
-
 .logout-button {
     width: 100%;
-
     height: 45px;
-
     padding: 0 12px;
-
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     border: none;
-
     border-radius: 10px;
-
     background: transparent;
-
     color: #6b7280;
-
     font-family: inherit;
-
     font-size: 13px;
-
     font-weight: 500;
-
     text-align: left;
-
     cursor: pointer;
-
-    transition:
-        background 0.2s,
-        color 0.2s,
-        padding 0.25s ease;
+    transition: background 0.2s, color 0.2s, padding 0.25s ease;
 }
-
 .logout-button:hover {
     background: #fef2f2;
-
     color: #dc2626;
 }
-
-
-/* =========================
-   MAIN
-========================= */
-
+/* ========================= MAIN ========================= */
 .main-content {
     min-height: 100vh;
-
     margin-left: var(--sidebar-width);
-
     padding: 30px;
-
-    transition:
-        margin-left 0.25s ease;
+    transition: margin-left 0.25s ease;
 }
-
-
-/* =========================
-   OPEN SIDEBAR BUTTON
-========================= */
-
+/* ========================= OPEN SIDEBAR BUTTON ========================= */
 .open-sidebar {
     position: fixed;
-
     top: 20px;
     left: 20px;
-
     width: 40px;
     height: 40px;
-
     display: none;
-
     align-items: center;
     justify-content: center;
-
     border: 1px solid var(--border);
-
     border-radius: 10px;
-
     background: white;
-
     color: var(--text);
-
-    box-shadow:
-        0 5px 20px rgba(15, 23, 42, 0.08);
-
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.08);
     cursor: pointer;
-
     z-index: 50;
-
-    transition:
-        background 0.2s,
-        transform 0.2s;
+    transition: background 0.2s, transform 0.2s;
 }
-
 .open-sidebar:hover {
     background: #f8fafc;
-
     transform: translateY(-1px);
 }
-
-
-/* =========================
-   CLOSED SIDEBAR
-========================= */
-
+/* ========================= CLOSED SIDEBAR ========================= */
 .dashboard.sidebar-closed .sidebar {
     width: var(--sidebar-closed-width);
 }
-
 .dashboard.sidebar-closed .main-content {
     margin-left: var(--sidebar-closed-width);
 }
-
 .dashboard.sidebar-closed .logo {
     justify-content: center;
-
     padding-left: 0;
 }
-
 .dashboard.sidebar-closed .logo-text {
     width: 0;
-
     opacity: 0;
-
     overflow: hidden;
 }
-
-.dashboard.sidebar-closed .sidebar-top {
-    justify-content: center;
-}
-
+.dashboard.sidebar-closed .sidebar-top { justify-content: center; }
 .dashboard.sidebar-closed .sidebar-toggle {
     position: absolute;
-
     right: 7px;
-
     opacity: 0;
 }
-
-.dashboard.sidebar-closed .sidebar-top:hover .sidebar-toggle {
-    opacity: 1;
-}
-
+.dashboard.sidebar-closed .sidebar-top:hover .sidebar-toggle { opacity: 1; }
 .dashboard.sidebar-closed .user-section {
     justify-content: center;
-
-    padding:
-        10px 0;
-
+    padding: 10px 0;
     background: transparent;
-
     border-color: transparent;
 }
-
 .dashboard.sidebar-closed .user-info {
     width: 0;
-
     opacity: 0;
-
     overflow: hidden;
 }
-
 .dashboard.sidebar-closed .nav-item {
     justify-content: center;
-
     padding-left: 0;
     padding-right: 0;
 }
-
 .dashboard.sidebar-closed .nav-label {
     width: 0;
-
     opacity: 0;
-
     overflow: hidden;
 }
-
 .dashboard.sidebar-closed .logout-button {
     justify-content: center;
-
     padding-left: 0;
     padding-right: 0;
 }
-
-.dashboard.sidebar-closed .open-sidebar {
-    display: flex;
-}
-
-
-/* =========================
-   TOOLTIP
-========================= */
-
+.dashboard.sidebar-closed .open-sidebar { display: flex; }
+/* ========================= TOOLTIP ========================= */
 .dashboard.sidebar-closed .nav-item,
-.dashboard.sidebar-closed .logout-button {
-    position: relative;
-}
-
+.dashboard.sidebar-closed .logout-button { position: relative; }
 .dashboard.sidebar-closed .nav-item:hover::after,
 .dashboard.sidebar-closed .logout-button:hover::after {
     content: attr(title);
-
     position: absolute;
-
     left: 60px;
-
     top: 50%;
-
-    transform:
-        translateY(-50%);
-
+    transform: translateY(-50%);
     padding: 7px 10px;
-
     border-radius: 7px;
-
     background: #111827;
-
     color: white;
-
     font-size: 11px;
-
     font-weight: 500;
-
     white-space: nowrap;
-
     pointer-events: none;
-
     z-index: 200;
 }
-
 .logout-toast {
     position: fixed;
     bottom: 25px;
@@ -619,25 +327,21 @@ body {
     border-radius: 14px;
     padding: 14px 16px;
     box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
-
     opacity: 0;
     visibility: hidden;
     transition: all 0.25s ease;
     z-index: 9999;
 }
-
 .logout-toast.show {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
 }
-
 .logout-toast-content {
     display: flex;
     align-items: center;
     gap: 12px;
 }
-
 .logout-toast-icon {
     width: 40px;
     height: 40px;
@@ -649,30 +353,25 @@ body {
     color: #ef4444;
     flex-shrink: 0;
 }
-
 .logout-toast-text {
     display: flex;
     flex-direction: column;
     gap: 3px;
     min-width: 180px;
 }
-
 .logout-toast-text strong {
     font-size: 14px;
     color: #111827;
 }
-
 .logout-toast-text span {
     font-size: 12px;
     color: #6b7280;
 }
-
 .logout-toast-actions {
     display: flex;
     gap: 7px;
     margin-left: 8px;
 }
-
 .logout-toast-actions button {
     border: none;
     border-radius: 8px;
@@ -682,66 +381,42 @@ body {
     cursor: pointer;
     transition: 0.2s ease;
 }
-
 #cancelLogout {
     background: #f3f4f6;
     color: #374151;
 }
-
-#cancelLogout:hover {
-    background: #e5e7eb;
-}
-
+#cancelLogout:hover { background: #e5e7eb; }
 #confirmLogout {
     background: #ef4444;
     color: white;
 }
-
-#confirmLogout:hover {
-    background: #dc2626;
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
+#confirmLogout:hover { background: #dc2626; }
+/* ========================= RESPONSIVE ========================= */
 @media (max-width: 600px) {
-
     :root {
         --sidebar-width: 250px;
         --sidebar-closed-width: 68px;
     }
-
-    .sidebar {
-        padding:
-            18px 10px;
-    }
-
-    .main-content {
-        padding: 20px;
-    }
+    .sidebar { padding: 18px 10px; }
+    .main-content { padding: 20px; }
 }
-
 .dashboard-content, .settings-content {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
 }
-
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     margin-bottom: 20px;
 }
-
 .stat-card {
     padding: 22px;
     background: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
 }
-
 .stat-card-top {
     display: flex;
     align-items: center;
@@ -751,7 +426,6 @@ body {
     font-size: 13px;
     font-weight: 600;
 }
-
 .stat-icon {
     width: 30px;
     height: 30px;
@@ -764,42 +438,33 @@ body {
     font-size: 13px;
     font-weight: 700;
 }
-
 .stat-card strong {
     display: block;
     color: #111827;
     font-size: 27px;
     font-weight: 700;
 }
-
 .stat-change {
     margin-top: 8px;
     font-size: 11px;
 }
-
-.stat-change.positive {
-    color: #16a34a;
-}
-
+.stat-change.positive { color: #16a34a; }
 .stat-change span:last-child {
     color: #94a3b8;
     margin-left: 3px;
 }
-
 .dashboard-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
     gap: 20px;
     margin-bottom: 20px;
 }
-
 .dashboard-card {
     background: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 16px;
     padding: 24px;
 }
-
 .card-header {
     display: flex;
     align-items: flex-start;
@@ -807,20 +472,17 @@ body {
     gap: 20px;
     margin-bottom: 22px;
 }
-
 .card-header h2 {
     margin: 0;
     color: #111827;
     font-size: 16px;
     font-weight: 700;
 }
-
 .card-header p {
     margin: 5px 0 0;
     color: #64748b;
     font-size: 12px;
 }
-
 #analyticsPeriod {
     padding: 8px 10px;
     border: 1px solid #e5e7eb;
@@ -831,7 +493,6 @@ body {
     font-size: 12px;
     outline: none;
 }
-
 .chart-placeholder {
     height: 260px;
     display: flex;
@@ -840,18 +501,15 @@ body {
     border-radius: 12px;
     background: #f8fafc;
 }
-
 .chart-empty {
     color: #94a3b8;
     font-size: 12px;
 }
-
 .ai-title {
     display: flex;
     align-items: center;
     gap: 11px;
 }
-
 .ai-icon {
     width: 34px;
     height: 34px;
@@ -863,7 +521,6 @@ body {
     color: #2563eb;
     font-size: 17px;
 }
-
 .ai-insight {
     display: flex;
     gap: 12px;
@@ -871,25 +528,21 @@ body {
     border-radius: 12px;
     background: #f8fafc;
 }
-
 .insight-icon {
     flex-shrink: 0;
     font-size: 17px;
 }
-
 .ai-insight strong {
     display: block;
     color: #1e293b;
     font-size: 13px;
 }
-
 .ai-insight p {
     margin: 6px 0 0;
     color: #64748b;
     font-size: 12px;
     line-height: 1.6;
 }
-
 .text-button {
     margin-top: 18px;
     padding: 0;
@@ -901,11 +554,7 @@ body {
     font-weight: 600;
     cursor: pointer;
 }
-
-.links-card {
-    margin-bottom: 20px;
-}
-
+.links-card { margin-bottom: 20px; }
 .create-link-button {
     padding: 9px 13px;
     border: none;
@@ -917,11 +566,7 @@ body {
     font-weight: 600;
     cursor: pointer;
 }
-
-.create-link-button:hover {
-    background: #1d4ed8;
-}
-
+.create-link-button:hover { background: #1d4ed8; }
 .profile-link-preview {
     display: flex;
     align-items: center;
@@ -931,25 +576,21 @@ body {
     border: 1px solid #e5e7eb;
     border-radius: 12px;
 }
-
 .profile-link-avatar {
     width: 45px;
     height: 45px;
     flex-shrink: 0;
 }
-
 .profile-link-avatar img,
 #dashboardProfilePlaceholder {
     width: 45px;
     height: 45px;
     border-radius: 50%;
 }
-
 .profile-link-avatar img {
     display: none;
     object-fit: cover;
 }
-
 #dashboardProfilePlaceholder {
     display: flex;
     align-items: center;
@@ -959,25 +600,21 @@ body {
     font-size: 15px;
     font-weight: 600;
 }
-
 .profile-link-info {
     min-width: 0;
     flex: 1;
 }
-
 .profile-link-info strong {
     display: block;
     color: #111827;
     font-size: 13px;
 }
-
 .profile-link-info span {
     display: block;
     margin-top: 3px;
     color: #64748b;
     font-size: 11px;
 }
-
 .view-profile-button {
     padding: 8px 12px;
     border: 1px solid #e5e7eb;
@@ -987,18 +624,13 @@ body {
     font-size: 11px;
     font-weight: 600;
 }
-
-.links-list {
-    min-height: 100px;
-}
-
+.links-list { min-height: 100px; }
 .empty-links {
     padding: 30px 20px;
     text-align: center;
     border: 1px dashed #d1d5db;
     border-radius: 12px;
 }
-
 .empty-links-icon {
     width: 38px;
     height: 38px;
@@ -1011,19 +643,16 @@ body {
     color: #2563eb;
     font-size: 20px;
 }
-
 .empty-links strong {
     display: block;
     color: #334155;
     font-size: 13px;
 }
-
 .empty-links p {
     margin: 6px 0 14px;
     color: #94a3b8;
     font-size: 11px;
 }
-
 .empty-links button {
     padding: 8px 13px;
     border: 1px solid #dbeafe;
@@ -1035,99 +664,69 @@ body {
     font-weight: 600;
     cursor: pointer;
 }
-
 @media (max-width: 900px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
+    .stats-grid { grid-template-columns: 1fr; }
+    .dashboard-grid { grid-template-columns: 1fr; }
 }
-
 @media (max-width: 600px) {
-    .dashboard-card {
-        padding: 18px;
-    }
-
-    .card-header {
-        flex-direction: column;
-    }
-
+    .dashboard-card { padding: 18px; }
+    .card-header { flex-direction: column; }
     .profile-link-preview {
         align-items: flex-start;
         flex-wrap: wrap;
     }
-
     .view-profile-button {
         width: 100%;
         text-align: center;
     }
 }
-
 @keyframes fadeInUp {
     from {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
-
 @keyframes fadeOutDown {
     from {
         opacity: 1;
         transform: translateY(0);
     }
-
     to {
         opacity: 0;
         transform: translateY(20px);
     }
 }
-
-.page-view {
-    display: none;
-}
-
+.page-view { display: none; }
 .page-view.active {
     display: block;
     animation: fadeInUp 0.35s ease forwards;
 }
-
 .page-view.fade-out {
     display: block;
     animation: fadeOutDown 0.25s ease forwards;
 }
-
-.dashboard-links-section {
-    margin-top: 24px;
-}
-
+.dashboard-links-section { margin-top: 24px; }
 .links-section-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 14px;
 }
-
 .links-section-header h3 {
     margin: 0;
     font-size: 16px;
     font-weight: 700;
     color: #111827;
 }
-
 .links-section-header p {
     margin: 4px 0 0;
     font-size: 13px;
     color: #64748b;
 }
-
 #manageLinksButton {
     padding: 8px 13px;
     border: 1px solid #dbe3ef;
@@ -1139,18 +738,15 @@ body {
     cursor: pointer;
     transition: .2s ease;
 }
-
 #manageLinksButton:hover {
     background: #eff6ff;
     border-color: #bfdbfe;
 }
-
 .dashboard-link-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
-
 .dashboard-link-item {
     display: flex;
     align-items: center;
@@ -1162,25 +758,21 @@ body {
     background: #fff;
     transition: .2s ease;
 }
-
 .dashboard-link-item:hover {
     border-color: #bfdbfe;
     transform: translateY(-1px);
 }
-
 .dashboard-link-info {
     display: flex;
     flex-direction: column;
     min-width: 0;
     gap: 4px;
 }
-
 .dashboard-link-info strong {
     color: #111827;
     font-size: 14px;
     font-weight: 600;
 }
-
 .dashboard-link-info span {
     color: #64748b;
     font-size: 12px;
@@ -1188,11 +780,7 @@ body {
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
-.dashboard-link-stats {
-    flex-shrink: 0;
-}
-
+.dashboard-link-stats { flex-shrink: 0; }
 .visit-count {
     display: flex;
     align-items: baseline;
@@ -1200,7 +788,6 @@ body {
     color: #64748b;
     font-size: 12px;
 }
-
 .visit-count strong {
     color: #2563eb;
     font-size: 14px;
@@ -1219,7 +806,6 @@ body {
     cursor: pointer;
     transition: 0.2s ease;
 }
-
 .view-more-links-button:hover {
     background: #eff6ff;
     border-color: #bfdbfe;
