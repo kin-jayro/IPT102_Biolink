@@ -1,12 +1,10 @@
 import { supa } from "./supabase.js";
 import { dashboardDataPromise } from "./data_retrieve.js"
-import { dashboardLinkList } from "./home.js"
 import {
     hidePageLoading,
     showPageError
 } from "./load_page.js";
 import { fetchYouTubeChannel } from "./youtube_integration.js";
-import { loadAppearance } from "./biolink_edit_appearance.js"
 
 // ===============================
 // BIOLINK BUILDER ELEMENTS
@@ -213,167 +211,47 @@ export function renderSingleSocialLink(social) {
         </a>
     `;
 }
-function renderLinks(linksURL) {
-    builderLinks.innerHTML = "";
-    linksURL.forEach(link => {
-        const url = link.link || "";
-        const isValid = validateLinkURL(url);
-        const platform = detectSocialPlatform(url);
-        const linkItem = document.createElement("div");
-        linkItem.className = isValid
-            ? "social-link-item"
-            : "social-link-item invalid-link";
-        // Continue with your existing HTML...
-        linkItem.innerHTML = `
-            <div class="builder-card">
-                <div class="social-link-info">
-                    <div class="social-platform-icon">
-                        <i class="${platform.icon}"></i>
-                    </div>
-                    <div class="social-link-details">
-                        <strong></strong>
-                        <span></span>
-                    </div>
-                </div>
-                <div class="link-control-button">
-                    <button type="button" class="link-button edit-soc-link-button" data-id="${link.id}">Edit</button>
-                    <button type="button" class="link-button delete-soc-link-button" data-id="${link.id}">Remove</button>
-                </div>
+
+function renderNormalLink(link, platform, container) {
+    const url = link.link || "";
+    const linkItem = document.createElement("a");
+
+    linkItem.className = "preview-link";
+    linkItem.dataset.id = link.id;
+    linkItem.dataset.linkId = link.id;
+    linkItem.dataset.featured = String(Boolean(link.is_featured));
+    linkItem.dataset.featuredOrder = link.featured_order || 0;
+
+    linkItem.href = url.startsWith("http") ? url : `https://${url}`;
+    linkItem.target = "_blank";
+    linkItem.rel = "noopener noreferrer";
+
+    linkItem.innerHTML = `
+        <div class="preview-link-info">
+            <div class="preview-link-icon">
+                <i class="${platform.icon}"></i>
             </div>
-        `;
-        linkItem.querySelector("strong").textContent = link.link_title || platform.name || "";
-        linkItem.querySelector("span").textContent = url;
-        linkItem.querySelector(".edit-soc-link-button").addEventListener("click", () => {
-            openEditLinkModal(link);
-        });
-        linkItem.querySelector(".delete-soc-link-button").addEventListener("click", () => {
-            openDeleteModal(link);
-        });
-        builderLinks.appendChild(linkItem);
-    });
-
-    previewLinks.innerHTML = "";
-
-    linksURL.forEach(link => {
-        const url = link.link || "";
-        const platform = detectSocialPlatform(url);
-        const isYouTube = platform.name === "YouTube";
-
-        const linkItem = document.createElement(isYouTube ? "div" : "a");
-
-        linkItem.className = isYouTube
-            ? "preview-link youtube-preview-link"
-            : "preview-link";
-
-        linkItem.dataset.id = link.id;
-        linkItem.dataset.linkId = link.id;
-
-        if (!isYouTube) {
-            linkItem.href = url.startsWith("http") ? url : `https://${url}`;
-            linkItem.target = "_blank";
-            linkItem.rel = "noopener noreferrer";
-        }
-
-        if (isYouTube) {
-            linkItem.dataset.platform = "youtube";
-            linkItem.dataset.youtubeUrl = url;
-
-            linkItem.innerHTML = `
-            <div class="youtube-link-content">
-                <a class="youtube-channel-header" target="_blank" rel="noopener noreferrer">
-                    <div class="preview-link-icon">
-                        <i class="${platform.icon}"></i>
-                    </div>
-                    <div class="preview-link-details">
-                        <strong class="link-title"></strong>
-                        <span class="youtube-channel-name">YouTube Channel</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
-                </a>
-
-                <div class="youtube-channel-profile" hidden>
-                    <img class="youtube-channel-avatar" src="" alt="Channel profile">
-                    <div class="youtube-channel-info">
-                        <strong class="youtube-channel-title"></strong>
-                        <span class="youtube-subscriber-count"></span>
-                    </div>
-                </div>
-
-                <div class="youtube-recent-videos" hidden>
-                    <div class="youtube-section-heading">
-                        <strong>Recent Videos</strong>
-                        <span>Latest uploads</span>
-                    </div>
-                    <div class="youtube-videos-carousel">
-                        <div class="youtube-videos-track"></div>
-                    </div>
-                </div>
-                <div class="youtube-error-message" hidden>
-                    <i class="fa-brands fa-youtube"></i>
-                    <span class="youtube-error-text"></span>
-                </div>
+            <div class="preview-link-details">
+                <strong class="link-title"></strong>
             </div>
-        `;
+            ${link.is_featured ? '<i class="fa-solid fa-thumbtack featured-link-icon"></i>' : ''}
+            <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
+        </div>
+    `;
 
-            const channelHeader = linkItem.querySelector(".youtube-channel-header");
-            channelHeader.href = url.startsWith("http") ? url : `https://${url}`;
+    linkItem.querySelector(".link-title").textContent =
+        link.link_title || platform.name || "Link";
 
-            linkItem.querySelector(".link-title").textContent =
-                link.link_title || "YouTube Channel";
+    container.appendChild(linkItem);
 
-        } else {
-            linkItem.innerHTML = `
-            <div class="preview-link-info">
-                <div class="preview-link-icon">
-                    <i class="${platform.icon}"></i>
-                </div>
-                <div class="preview-link-details">
-                    <strong class="link-title"></strong>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
-            </div>
-        `;
-
-            linkItem.querySelector(".link-title").textContent =
-                link.link_title || platform.name || "Link";
-        }
-
-        previewLinks.appendChild(linkItem);
-
-        // Retrieve YouTube channel information and recent videos.
-        if (isYouTube) {
-            loadYouTubePreview(linkItem, url);
-        }
-    });
+    return linkItem;
 }
-function validateLinkURL(url) {
-    try {
-        const normalizedURL = url.startsWith("http")
-            ? url
-            : `https://${url}`;
 
-        const parsedURL = new URL(normalizedURL);
-
-        if (!["http:", "https:"].includes(parsedURL.protocol)) {
-            return false;
-        }
-
-        if (!parsedURL.hostname.includes(".")) {
-            return false;
-        }
-
-        return true;
-
-    } catch {
-        return false;
-    }
-}
 export async function loadYouTubePreview(linkItem, channelUrl) {
     const channelProfile = linkItem.querySelector(".youtube-channel-profile");
     const recentVideos = linkItem.querySelector(".youtube-recent-videos");
     const errorMessage = linkItem.querySelector(".youtube-error-message");
     const errorText = linkItem.querySelector(".youtube-error-text");
-
     try {
         const result = await fetchYouTubeChannel(channelUrl);
 
@@ -427,12 +305,8 @@ export async function loadYouTubePreview(linkItem, channelUrl) {
 
             videosTrack.appendChild(videoCard);
         });
-
         recentVideos.hidden = videos.length === 0;
         errorMessage.hidden = true;
-
-        
-
     } catch (error) {
         console.error("YouTube Preview Error:", error);
 
@@ -450,6 +324,424 @@ export async function loadYouTubePreview(linkItem, channelUrl) {
             errorText.textContent = "Unable to load this YouTube channel.";
         }
     }
+}
+function renderYouTubeLink(link, platform, container) {
+    const url = link.link || "";
+    const linkItem = document.createElement("div");
+
+    linkItem.className = "preview-link youtube-preview-link";
+    linkItem.dataset.id = link.id;
+    linkItem.dataset.linkId = link.id;
+    linkItem.dataset.platform = "youtube";
+    linkItem.dataset.youtubeUrl = url;
+    linkItem.dataset.featured = String(Boolean(link.is_featured));
+    linkItem.dataset.featuredOrder = link.featured_order || 0;
+
+    linkItem.innerHTML = `
+        <div class="youtube-link-content">
+            <a class="youtube-channel-header" target="_blank" rel="noopener noreferrer">
+                <div class="preview-link-icon">
+                    <i class="${platform.icon}"></i>
+                </div>
+                <div class="preview-link-details">
+                    <strong class="link-title"></strong>
+                    <span class="youtube-channel-name">YouTube Channel</span>
+                </div>
+                ${link.is_featured ? '<i class="fa-solid fa-thumbtack featured-link-icon"></i>' : ''}
+                <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
+            </a>
+            <div class="youtube-channel-profile" hidden>
+                <img class="youtube-channel-avatar" src="" alt="Channel profile">
+                <div class="youtube-channel-info">
+                    <strong class="youtube-channel-title"></strong>
+                    <span class="youtube-subscriber-count"></span>
+                </div>
+            </div>
+            <div class="youtube-recent-videos" hidden>
+                <div class="youtube-section-heading">
+                    <strong>Recent Videos</strong>
+                    <span>Latest uploads</span>
+                </div>
+                <div class="youtube-videos-carousel">
+                    <div class="youtube-videos-track"></div>
+                </div>
+            </div>
+            <div class="youtube-error-message" hidden>
+                <i class="fa-brands fa-youtube"></i>
+                <span class="youtube-error-text"></span>
+            </div>
+        </div>
+    `;
+
+    const channelHeader = linkItem.querySelector(".youtube-channel-header");
+    channelHeader.href = url.startsWith("http") ? url : `https://${url}`;
+
+    linkItem.querySelector(".link-title").textContent =
+        link.link_title || "YouTube Channel";
+
+    container.appendChild(linkItem);
+    loadYouTubePreview(linkItem, url);
+    return linkItem;
+}
+function renderSpotifyLink(link, platform, container) {
+    const url = link.link || "";
+    const linkItem = document.createElement("div");
+    try {
+        const parsedURL = new URL(url.startsWith("http") ? url : `https://${url}`);
+        if (parsedURL.hostname !== "open.spotify.com") {
+            throw new Error("Invalid Spotify URL");
+        }
+        const pathParts = parsedURL.pathname.split("/").filter(Boolean);
+        if (pathParts[0]?.startsWith("intl-")) pathParts.shift();
+        const type = pathParts[0];
+        const id = pathParts[1];
+        const supportedTypes = ["track", "album", "playlist", "episode", "show"];
+        if (!supportedTypes.includes(type) || !id) {
+            throw new Error("Unsupported Spotify URL");
+        }
+        const embedURL = `https://open.spotify.com/embed/${type}/${encodeURIComponent(id)}`;
+        linkItem.className = "preview-link spotify-preview-link";
+        linkItem.dataset.id = link.id;
+        linkItem.dataset.linkId = link.id;
+        linkItem.dataset.platform = "spotify";
+        linkItem.dataset.featured = String(Boolean(link.is_featured));
+        linkItem.dataset.featuredOrder = link.featured_order || 0;
+        linkItem.style.overflow = "hidden";
+        linkItem.style.boxSizing = "border-box";
+        linkItem.innerHTML = `
+            <div class="spotify-link-content">
+                <a class="spotify-channel-header" target="_blank" rel="noopener noreferrer">
+                    <div class="preview-link-icon">
+                        <i class="${platform.icon}"></i>
+                    </div>
+                    <div class="preview-link-details">
+                        <strong class="link-title"></strong>
+                        <span class="spotify-content-type">Spotify ${type}</span>
+                    </div>
+                    ${link.is_featured ? '<i class="fa-solid fa-thumbtack featured-link-icon"></i>' : ''}
+                    <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
+                </a>
+                <iframe class="spotify-embed-player" loading="lazy"></iframe>
+            </div>
+        `;
+        const header = linkItem.querySelector(".spotify-channel-header");
+        header.href = url.startsWith("http") ? url : `https://${url}`;
+        linkItem.querySelector(".link-title").textContent = link.link_title || `Spotify ${type}`;
+        const iframe = linkItem.querySelector(".spotify-embed-player");
+        iframe.src = embedURL;
+        iframe.title = link.link_title || `Spotify ${type}`;
+        iframe.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        iframe.style.display = "block";
+        iframe.style.width = "100%";
+        iframe.style.border = "none";
+        iframe.style.boxSizing = "border-box";
+        container.appendChild(linkItem);
+        return linkItem;
+    } catch (error) {
+        console.error("Spotify Embed Error:", error);
+        return renderNormalLink(link, platform, container);
+    }
+}
+function renderTikTokLink(link, platform, container) {
+    const url = link.link || "";
+    const linkItem = document.createElement("div");
+    try {
+        const parsedURL = new URL(url.startsWith("http") ? url : `https://${url}`);
+        const allowedHosts = ["tiktok.com", "www.tiktok.com", "m.tiktok.com"];
+        if (!allowedHosts.includes(parsedURL.hostname)) {
+            throw new Error("Invalid TikTok URL");
+        }
+        const pathParts = parsedURL.pathname.split("/").filter(Boolean);
+        let videoID = "";
+        const videoIndex = pathParts.indexOf("video");
+        if (videoIndex !== -1 && pathParts[videoIndex + 1]) {
+            videoID = pathParts[videoIndex + 1];
+        }
+        if (pathParts[0] === "player" && pathParts[1] === "v1" && pathParts[2]) {
+            videoID = pathParts[2];
+        }
+        if (!/^\d+$/.test(videoID)) {
+            throw new Error("Unsupported TikTok video URL");
+        }
+        const embedURL = `https://www.tiktok.com/player/v1/${videoID}?music_info=1&description=1`;
+        linkItem.className = "preview-link tiktok-preview-link";
+        linkItem.dataset.id = link.id;
+        linkItem.dataset.linkId = link.id;
+        linkItem.dataset.platform = "tiktok";
+        linkItem.dataset.tiktokUrl = url;
+        linkItem.dataset.featured = String(Boolean(link.is_featured));
+        linkItem.dataset.featuredOrder = link.featured_order || 0;
+        linkItem.style.overflow = "hidden";
+        linkItem.style.boxSizing = "border-box";
+        linkItem.innerHTML = `
+            <div class="tiktok-link-content">
+                <a class="tiktok-video-header" target="_blank" rel="noopener noreferrer">
+                    <div class="preview-link-icon">
+                        <i class="${platform.icon}"></i>
+                    </div>
+                    <div class="preview-link-details">
+                        <strong class="link-title"></strong>
+                        <span class="tiktok-content-type">TikTok Video</span>
+                    </div>
+                    ${link.is_featured ? '<i class="fa-solid fa-thumbtack featured-link-icon"></i>' : ''}
+                    <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
+                </a>
+                <iframe class="tiktok-embed-player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+        `;
+        const header = linkItem.querySelector(".tiktok-video-header");
+        header.href = url.startsWith("http") ? url : `https://${url}`;
+        linkItem.querySelector(".link-title").textContent = link.link_title || "TikTok Video";
+        const iframe = linkItem.querySelector(".tiktok-embed-player");
+        iframe.src = embedURL;
+        iframe.title = link.link_title || "TikTok Video";
+        iframe.style.display = "block";
+        iframe.style.width = "100%";
+        iframe.style.border = "none";
+        iframe.style.boxSizing = "border-box";
+        container.appendChild(linkItem);
+        return linkItem;
+    } catch (error) {
+        console.error("TikTok Embed Error:", error);
+        return renderNormalLink(link, platform, container);
+    }
+}
+
+
+function renderTikTokAccount(link, platform, container) {
+    const url = link.link || "";
+    const linkItem = document.createElement("div");
+
+    try {
+        const parsedURL = new URL(url.startsWith("http") ? url : `https://${url}`);
+        const allowedHosts = ["tiktok.com", "www.tiktok.com", "m.tiktok.com"];
+
+        if (!allowedHosts.includes(parsedURL.hostname)) {
+            throw new Error("Invalid TikTok account URL");
+        }
+
+        const pathParts = parsedURL.pathname.split("/").filter(Boolean);
+        const username = pathParts[0];
+
+        if (!username || !/^@[a-zA-Z0-9._]+$/.test(username) || pathParts.length !== 1) {
+            throw new Error("Invalid TikTok account URL");
+        }
+
+        const cleanUsername = username.slice(1);
+
+        linkItem.className = "preview-link tiktok-account-preview";
+        linkItem.dataset.id = link.id;
+        linkItem.dataset.linkId = link.id;
+        linkItem.dataset.platform = "tiktok";
+        linkItem.dataset.tiktokType = "account";
+        linkItem.dataset.tiktokUrl = url;
+        linkItem.dataset.featured = String(Boolean(link.is_featured));
+        linkItem.dataset.featuredOrder = link.featured_order || 0;
+
+        // Parent card styling
+        linkItem.style.overflow = "hidden";
+        linkItem.style.boxSizing = "border-box";
+
+        linkItem.innerHTML = `
+            <div class="tiktok-account-content">
+                <a class="tiktok-account-header" target="_blank" rel="noopener noreferrer">
+                    <div class="preview-link-icon">
+                        <i class="${platform.icon}"></i>
+                    </div>
+                    <div class="preview-link-details">
+                        <strong class="link-title"></strong>
+                        <span class="tiktok-content-type">TikTok Account</span>
+                    </div>
+                    ${link.is_featured ? '<i class="fa-solid fa-thumbtack featured-link-icon"></i>' : ''}
+                    <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
+                </a>
+                <div class="tiktok-account-embed"></div>
+            </div>
+        `;
+
+        // Header
+        const header = linkItem.querySelector(".tiktok-account-header");
+        header.href = url.startsWith("http") ? url : `https://${url}`;
+
+        linkItem.querySelector(".link-title").textContent =
+            link.link_title || username;
+
+        // TikTok embed container
+        const embedContainer = linkItem.querySelector(".tiktok-account-embed");
+        embedContainer.style.width = "100%";
+        embedContainer.style.maxWidth = "100%";
+        embedContainer.style.overflow = "hidden";
+        embedContainer.style.boxSizing = "border-box";
+        embedContainer.style.borderRadius = "12px";
+        embedContainer.style.border = "1px solid rgba(255, 255, 255, 0.15)";
+
+        // TikTok official embed
+        const blockquote = document.createElement("blockquote");
+        blockquote.className = "tiktok-embed";
+        blockquote.setAttribute("cite", `https://www.tiktok.com/@${cleanUsername}`);
+        blockquote.setAttribute("data-unique-id", cleanUsername);
+        blockquote.setAttribute("data-embed-type", "creator");
+
+        blockquote.style.maxWidth = "100%";
+        blockquote.style.minWidth = "0";
+        blockquote.style.width = "100%";
+        blockquote.style.display = "block";
+        blockquote.style.border = "none";
+        blockquote.style.borderRadius = "12px";
+        blockquote.style.overflow = "hidden";
+        blockquote.style.boxSizing = "border-box";
+        blockquote.style.margin = "0";
+
+        const section = document.createElement("section");
+        const profileLink = document.createElement("a");
+
+        profileLink.href = `https://www.tiktok.com/@${cleanUsername}`;
+        profileLink.target = "_blank";
+        profileLink.rel = "noopener noreferrer";
+        profileLink.textContent = `@${cleanUsername}`;
+
+        section.appendChild(profileLink);
+        blockquote.appendChild(section);
+        embedContainer.appendChild(blockquote);
+
+        // Append card before loading TikTok's embed script
+        container.appendChild(linkItem);
+
+        const script = document.createElement("script");
+        script.src = "https://www.tiktok.com/embed.js";
+        script.async = true;
+        embedContainer.appendChild(script);
+
+        return linkItem;
+
+    } catch (error) {
+        console.error("TikTok Account Embed Error:", error);
+        return renderNormalLink(link, platform, container);
+    }
+}
+
+
+function renderLinks(linksURL) {
+    builderLinks.innerHTML = "";
+    linksURL.forEach(link => {
+        const url = link.link || "";
+        const isValid = validateLinkURL(url);
+        const platform = detectSocialPlatform(url);
+        const linkItem = document.createElement("div");
+        linkItem.className = isValid
+            ? "social-link-item"
+            : "social-link-item invalid-link";
+        linkItem.innerHTML = `
+            <div class="builder-card">
+                <div class="social-link-info">
+                    <div class="social-platform-icon">
+                        <i class="${platform.icon}"></i>
+                    </div>
+                    <div class="social-link-details">
+                        <strong></strong>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="link-control-button">
+                    <button type="button" class="link-button edit-soc-link-button" data-id="${link.id}">Edit</button>
+                    <button type="button" class="link-button feature-link-button" data-id="${link.id}">${link.is_featured ? "Unpin" : "Pin"}</button>
+                    <button type="button" class="link-button delete-soc-link-button" data-id="${link.id}">Remove</button>
+                </div>
+            </div>
+        `;
+        linkItem.querySelector("strong").textContent = link.link_title || platform.name || "";
+        linkItem.querySelector("span").textContent = url;
+        linkItem.querySelector(".edit-soc-link-button").addEventListener("click", () => {
+            openEditLinkModal(link);
+        });
+        linkItem.querySelector(".delete-soc-link-button").addEventListener("click", () => {
+            openDeleteModal(link);
+        });
+        linkItem.querySelector(".feature-link-button").addEventListener("click", async () => {
+            const button = linkItem.querySelector(".feature-link-button");
+            button.disabled = true;
+            const success = await toggleFeaturedLink(link);
+            if (success) {
+                renderLinks(linksURL);
+            } else {
+                button.disabled = false;
+            }
+        });
+        builderLinks.appendChild(linkItem);
+    });
+
+    previewLinks.innerHTML = "";
+
+    const orderedLinks = [...linksURL].sort((a, b) => {
+        if (Boolean(a.is_featured) !== Boolean(b.is_featured)) {
+            return Number(b.is_featured) - Number(a.is_featured);
+        }
+        if (a.is_featured && b.is_featured) {
+            return (a.featured_order || 0) - (b.featured_order || 0);
+        }
+        return 0;
+    });
+
+    orderedLinks.forEach(link => {
+        renderPreviewLink(link, previewLinks);
+    });
+}
+
+function renderPreviewLink(link, container) {
+    const platform = detectSocialPlatform(link.link || "");
+
+    if (platform.name === "YouTube") {
+        return renderYouTubeLink(link, platform, container);
+    }
+    if (platform.name === "Spotify") {
+        return renderSpotifyLink(link, platform, container);
+    }
+    if (platform.name === "TikTok") {
+        const url = link.link || "";
+        const parsedURL = new URL(
+            url.startsWith("http") ? url : `https://${url}`
+        );
+        const pathParts = parsedURL.pathname.split("/").filter(Boolean);
+        if (pathParts[0]?.startsWith("@") && pathParts.length === 1) {
+            return renderTikTokAccount(link, platform, container);
+        }
+        return renderTikTokLink(link, platform, container);
+    }
+    return renderNormalLink(link, platform, container);
+}
+
+async function toggleFeaturedLink(link) {
+    const shouldFeature = !link.is_featured;
+    let featuredOrder = 0;
+    if (shouldFeature) {
+        const { data: lastFeatured, error: orderError } = await supa
+            .from("links")
+            .select("featured_order")
+            .eq("bio_link_id", link.bio_link_id)
+            .eq("is_featured", true)
+            .order("featured_order", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+        if (orderError) {
+            console.error("Could not retrieve featured link order:", orderError);
+            return false;
+        }
+        featuredOrder = (lastFeatured?.featured_order || 0) + 1;
+    }
+    const { error } = await supa
+        .from("links")
+        .update({
+            is_featured: shouldFeature,
+            featured_order: featuredOrder
+        })
+        .eq("id", link.id);
+    if (error) {
+        console.error("Could not update featured link:", error);
+        return false;
+    }
+    link.is_featured = shouldFeature;
+    link.featured_order = featuredOrder;
+    return true;
 }
 export async function renderSingleLink(link) {
     const url = link.link || "";
@@ -476,10 +768,23 @@ export async function renderSingleLink(link) {
             </div>
             <div class="link-control-button">
                 <button type="button" class="link-button edit-soc-link-button" data-id="${link.id}">Edit</button>
-                <button type="button" class="link-button delete-soc-link-button" data-id="${link.id}">Remove</button>
+<button type="button" class="link-button feature-link-button ${link.is_featured ? "is-featured" : ""}" data-id="${link.id}">
+    <i class="fa-solid fa-thumbtack"></i>
+    <span>${link.is_featured ? "Unpin" : "Pin"}</span>
+</button>                <button type="button" class="link-button delete-soc-link-button" data-id="${link.id}">Remove</button>
             </div>
         </div>
     `;
+    linkItem.querySelector(".feature-link-button").addEventListener("click", async () => {
+        const button = linkItem.querySelector(".feature-link-button");
+        button.disabled = true;
+        const success = await toggleFeaturedLink(link);
+        if (success) {
+            renderLinks(linksURL);
+        } else {
+            button.disabled = false;
+        }
+    });
     linkItem.querySelector("strong").textContent = link.link_title || platform.name || "";
     linkItem.querySelector("span").textContent = url;
     linkItem.querySelector(".edit-soc-link-button").addEventListener("click", () => openEditLinkModal(link));
@@ -558,6 +863,28 @@ export async function renderSingleLink(link) {
     previewLinks.appendChild(previewLinkItem);
     if (isYouTube) {
         await loadYouTubePreview(previewLinkItem, url);
+    }
+}
+function validateLinkURL(url) {
+    try {
+        const normalizedURL = url.startsWith("http")
+            ? url
+            : `https://${url}`;
+
+        const parsedURL = new URL(normalizedURL);
+
+        if (!["http:", "https:"].includes(parsedURL.protocol)) {
+            return false;
+        }
+
+        if (!parsedURL.hostname.includes(".")) {
+            return false;
+        }
+
+        return true;
+
+    } catch {
+        return false;
     }
 }
 await initializePage();
@@ -1155,6 +1482,3 @@ function showToast(message) {
         toast.classList.remove("show");
     }, 3500);
 }
-
-
-

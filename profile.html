@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/biolink_edit.css">
+    <link rel="stylesheet" href="css/builder_appearance.css">
+    <link rel="stylesheet" href="css/load_page.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Josefin+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Righteous&family=Satisfy&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+</html>
+
+<body>
+    <div id="pageLoadingOverlay" class="page-loading-overlay">
+        <!-- LOADING STATE -->
+        <div id="loadingState" class="loading-state">
+            <div class="loading-spinner"></div>
+            <h2>Loading BioLink</h2>
+            <p>Please wait...</p>
+        </div>
+        <!-- ERROR STATE -->
+        <div id="errorState" class="error-state" hidden>
+            <div class="error-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h2>Something went wrong</h2>
+            <p id="loadingErrorMessage">We couldn't retrieve your data. Please try again.</p>
+            <button onclick="window.location.reload()"><i class="fa-solid fa-rotate-right"></i> Try Again</button>
+        </div>
+    </div>
+    <main>
+        <div class="builder-preview-wrapper">
+            <div class="preview-label">LIVE PREVIEW</div>
+            <div class="biolink-preview" id="previewCard">
+                <div class="preview-profile">
+                    <div class="preview-avatar">
+                        <img id="previewAvatar" src="" alt="Profile picture">
+                        <span id="previewAvatarPlaceholder">U</span>
+                    </div>
+                    <h2 id="previewName">Your Name</h2>
+                    <span id="previewUsername">@username</span>
+                    <p id="previewBio">Your bio will appear here.</p>
+                </div>
+                <div class="preview-socials" id="previewSocials"></div>
+                <div class="preview-links" id="previewLinks"></div>
+                <div class="preview-brand" id="previewBrand">BioLink</div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="js/data_retrieve.js"></script>
+    <script type="module" src="js/load_page.js"></script>
+    <script type="module" src="js/profile.js"></script>
+</body>
+
+</html>

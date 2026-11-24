@@ -116,6 +116,29 @@
 .preview-links,
 .preview-brand { position: relative; flex-shrink: 0; }
 .preview-links { display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 20px; }
+.preview-link {
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.preview-link.featured-animating {
+    animation: featuredSlideUp 0.45s ease;
+}
+@keyframes featuredSlideUp {
+    0% {
+        opacity: 0.5;
+        transform: translateY(25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .preview-link,
+    .preview-link.featured-animating {
+        animation: none;
+        transition: none;
+    }
+}
 .preview-brand { margin-top: 30px; padding-top: 16px; text-align: center; }
 .preview-link-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 9px; background: #eff6ff; color: #2563eb; font-size: 16px; }
 .preview-link-icon i { color: inherit; font-size: inherit; }
@@ -132,6 +155,13 @@
 #previewSocials { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 45px; width: 100%; place-items: center; max-width: 180px; margin: 0 auto; }
 .preview-social-item { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; color: inherit; text-decoration: none; font-size: 22px; transition: transform 0.2s ease, opacity 0.2s ease; }
 .preview-social-item:hover { transform: translateY(-3px); opacity: 0.75; }
+.featured-link-icon {
+    color: #2563eb;
+    font-size: 14px;
+    transform: rotate(-45deg);
+    flex-shrink: 0;
+    margin-left: auto;
+}
 /* ========================================================= BIOLINK BRANDING ========================================================= */
 .preview-brand { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: #9ca3af; font-size: 11px; font-weight: 650; letter-spacing: 0.03em; }
 /* ========================================================= RESPONSIVE — TABLET ========================================================= */
@@ -265,4 +295,30 @@
     .youtube-video-card { width: 220px; }
 }
 .invalid-link { opacity: 0.6; }
-.invalid-link .social-link-details span { color: #ef4444; }
+.invalid-link .social-link-details span { color: #ef4444; }.spotify-link-content { display: flex; flex-direction: column; gap: 10px; }
+.spotify-channel-header { display: flex; align-items: center; gap: 12px; width: 100%; text-decoration: none; color: inherit; }
+.spotify-channel-header .preview-link-icon { flex-shrink: 0; }
+.spotify-channel-header .preview-link-details { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.spotify-channel-header .featured-link-icon { flex-shrink: 0; }
+.spotify-channel-header .preview-link-arrow { flex-shrink: 0; }
+.spotify-content-type { font-size: 12px; opacity: 0.65; }
+.spotify-embed-player { display: block; width: 100%; min-height: 152px; border: none; border-radius: 12px; }
+
+.tiktok-link-content { display: flex; flex-direction: column; gap: 10px; }
+.tiktok-video-header { display: flex; align-items: center; gap: 12px; width: 100%; text-decoration: none; color: inherit; }
+.tiktok-video-header .preview-link-icon { flex-shrink: 0; }
+.tiktok-video-header .preview-link-details { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tiktok-video-header .featured-link-icon { flex-shrink: 0; }
+.tiktok-video-header .preview-link-arrow { flex-shrink: 0; }
+.tiktok-content-type { font-size: 12px; opacity: 0.65; }
+.tiktok-embed-player { display: block; width: 100%; max-width: 325px; aspect-ratio: 9 / 16; border: none; border-radius: 12px; }
+
+
+.tiktok-account-content { display: flex; flex-direction: column; gap: 10px; }
+.tiktok-account-header { display: flex; align-items: center; gap: 12px; width: 100%; text-decoration: none; color: inherit; }
+.tiktok-account-header .preview-link-icon { flex-shrink: 0; }
+.tiktok-account-header .preview-link-details { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tiktok-account-header .featured-link-icon { flex-shrink: 0; }
+.tiktok-account-header .preview-link-arrow { flex-shrink: 0; }
+.tiktok-account-embed { width: 100%; overflow: hidden; }
+.tiktok-account-embed .tiktok-embed { margin: 0 auto; }
