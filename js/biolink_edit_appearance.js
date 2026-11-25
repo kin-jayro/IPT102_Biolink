@@ -39,6 +39,9 @@ const generateChatbotUI = document.getElementById("generateChatbotUI");
 const saveAppearanceButton = document.getElementById("saveAppearance");
 let bioLinkID = null
 
+
+resizeProfileCard();
+window.addEventListener("resize", resizeProfileCard);
 initializeOpacityControls();
 
 function getColorWithOpacity(color, opacity) {
@@ -65,24 +68,19 @@ function initializeOpacityControls() {
         "linkBackgroundOpacity",
         "socialIconOpacity"
     ];
-
     opacityFields.forEach(id => {
         const input = document.getElementById(id);
         const valueLabel = document.getElementById(`${id}Value`);
-
         if (!input) return;
-
         // Initialize percentage label
         if (valueLabel) {
             valueLabel.textContent = `${input.value}%`;
         }
-
         // Update label and preview when changed
         input.addEventListener("input", () => {
             if (valueLabel) {
                 valueLabel.textContent = `${input.value}%`;
             }
-
             switch (id) {
                 case "backgroundOpacity":
                 case "gradientColor1Opacity":
@@ -90,11 +88,9 @@ function initializeOpacityControls() {
                 case "backgroundImgOpacity":
                     updateBackground();
                     break;
-
                 case "linkBackgroundOpacity":
                     updateLinkAppearance();
                     break;
-
                 case "socialIconOpacity":
                     updateSocialIconAppearance();
                     break;
@@ -450,29 +446,22 @@ async function saveAppearance(bioLinkId) {
 export async function loadAppearance(bioLinkID) {
     try {
         console.log("Loading appearance for:", bioLinkID);
-
         const { data, error } = await supa
             .from("bio_link")
             .select("appearance")
             .eq("id", bioLinkID)
             .single();
-
         if (error) throw error;
-
         const appearance = data?.appearance;
-
         if (!appearance || Object.keys(appearance).length === 0) {
             console.log("No saved appearance. Using defaults.");
             return;
         }
-
         // Restore control values
         appearanceFields.forEach(field => {
             const element = document.getElementById(field);
-
             if (element && appearance[field] !== undefined && appearance[field] !== null) {
                 element.value = appearance[field];
-
                 element.dispatchEvent(new Event("input", {
                     bubbles: true
                 }));

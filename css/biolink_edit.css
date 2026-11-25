@@ -296,14 +296,58 @@
 }
 .invalid-link { opacity: 0.6; }
 .invalid-link .social-link-details span { color: #ef4444; }.spotify-link-content { display: flex; flex-direction: column; gap: 10px; }
-.spotify-channel-header { display: flex; align-items: center; gap: 12px; width: 100%; text-decoration: none; color: inherit; }
-.spotify-channel-header .preview-link-icon { flex-shrink: 0; }
-.spotify-channel-header .preview-link-details { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.spotify-channel-header .featured-link-icon { flex-shrink: 0; }
-.spotify-channel-header .preview-link-arrow { flex-shrink: 0; }
-.spotify-content-type { font-size: 12px; opacity: 0.65; }
-.spotify-embed-player { display: block; width: 100%; min-height: 152px; border: none; border-radius: 12px; }
+.spotify-preview-link {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
 
+.spotify-link-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+}
+
+.spotify-channel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    text-decoration: none;
+    color: inherit;
+}
+
+.spotify-channel-header .preview-link-icon,
+.spotify-channel-header .featured-link-icon,
+.spotify-channel-header .preview-link-arrow {
+    flex-shrink: 0;
+}
+
+.spotify-channel-header .preview-link-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.spotify-content-type {
+    font-size: 12px;
+    opacity: 0.65;
+}
+
+.spotify-embed-player {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 152px;
+    border: none;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
 .tiktok-link-content { display: flex; flex-direction: column; gap: 10px; }
 .tiktok-video-header { display: flex; align-items: center; gap: 12px; width: 100%; text-decoration: none; color: inherit; }
 .tiktok-video-header .preview-link-icon { flex-shrink: 0; }
