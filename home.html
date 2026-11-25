@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,10 +15,15 @@
     <link rel="stylesheet" href="css/modal.css">
     <link rel="stylesheet" href="css/load_page.css">
     <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="css/analytics.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Josefin+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Righteous&family=Satisfy&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comfortaa:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Josefin+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Pacifico&family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Righteous&family=Satisfy&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <!-- FULL SCREEN LOADING -->
     <div id="pageLoadingOverlay" class="page-loading-overlay">
@@ -46,7 +51,10 @@
                     <span class="logo-text">BioLink</span>
                 </a>
                 <button class="sidebar-toggle" id="sidebarToggle" aria-label="Close sidebar" title="Close sidebar">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
                 </button>
             </div>
             <!-- Current User -->
@@ -64,19 +72,33 @@
             <nav class="sidebar-nav">
                 <a href="home.html" class="nav-item active" title="Home">
                     <span class="nav-icon">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg>
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9.5L12 3l9 6.5"></path>
+                            <path d="M5 10v10h14V10"></path>
+                            <path d="M9 20v-6h6v6"></path>
+                        </svg>
                     </span>
                     <span class="nav-label">Home</span>
                 </a>
                 <a href="#" class="nav-item" id="accSettings" title="Account">
                     <span class="nav-icon">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                        </svg>
                     </span>
                     <span class="nav-label">Account Settings</span>
                 </a>
                 <a href="#" class="nav-item" id="createBioLink" title="Create BioLink">
                     <span class="nav-icon">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16"></line>
+                            <line x1="8" y1="12" x2="16" y2="12"></line>
+                        </svg>
                     </span>
                     <span class="nav-label">Create BioLink</span>
                 </a>
@@ -85,7 +107,12 @@
             <div class="sidebar-bottom">
                 <button class="logout-button" id="logoutButton" title="Log out">
                     <span class="nav-icon">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
                     </span>
                     <span class="nav-label">Log out</span>
                 </button>
@@ -94,7 +121,12 @@
         <div class="logout-toast" id="logoutToast">
             <div class="logout-toast-content">
                 <div class="logout-toast-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
                 </div>
                 <div class="logout-toast-text">
                     <strong>Log out?</strong>
@@ -110,7 +142,12 @@
         <main class="main-content">
             <!-- Open Sidebar Button -->
             <button class="open-sidebar" id="openSidebar" aria-label="Open sidebar" title="Open sidebar">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
             </button>
             <!-- HOME VIEW -->
             <section class="page-view active" id="homeView">
@@ -125,17 +162,20 @@
                         <div class="stat-card">
                             <div class="stat-card-top"><span>Total Clicks</span><span class="stat-icon">↗</span></div>
                             <strong id="totalClicks">0</strong>
-                            <div class="stat-change positive">↑ <span id="clickGrowth">0%</span> <span>vs last week</span></div>
+                            <div class="stat-change positive">↑ <span id="clickGrowth">0%</span> <span>vs last
+                                    week</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-card-top"><span>Profile Views</span><span class="stat-icon">◉</span></div>
                             <strong id="profileViews">0</strong>
-                            <div class="stat-change positive">↑ <span id="viewGrowth">0%</span> <span>vs last week</span></div>
+                            <div class="stat-change positive">↑ <span id="viewGrowth">0%</span> <span>vs last
+                                    week</span></div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-card-top"><span>Engagement</span><span class="stat-icon">%</span></div>
                             <strong id="engagementRate">0%</strong>
-                            <div class="stat-change positive">↑ <span id="engagementGrowth">0%</span> <span>vs last week</span></div>
+                            <div class="stat-change positive">↑ <span id="engagementGrowth">0%</span> <span>vs last
+                                    week</span></div>
                         </div>
                     </div>
                     <!-- ANALYTICS + AI -->
@@ -144,7 +184,9 @@
                             <div class="card-header">
                                 <div>
                                     <h2>Traffic Overview</h2>
-                                    <p>Your BioLink activity over the last 7 days.</p>
+                                    <p id="analyticsDescription">
+                                        Your BioLink activity over the last 7 days.
+                                    </p>
                                 </div>
                                 <select id="analyticsPeriod">
                                     <option value="7">Last 7 days</option>
@@ -171,7 +213,8 @@
                                 <div class="insight-icon">✨</div>
                                 <div>
                                     <strong>Your insights will appear here</strong>
-                                    <p>Once your BioLink receives enough traffic, we'll analyze your data and show useful patterns and recommendations.</p>
+                                    <p>Once your BioLink receives enough traffic, we'll analyze your data and show
+                                        useful patterns and recommendations.</p>
                                 </div>
                             </div>
                             <button class="text-button" id="viewInsightsButton">View all insights →</button>
@@ -195,7 +238,13 @@
                                 <strong id="dashboardProfileName">Your Name</strong>
                                 <span id="dashboardProfileLink">biolink.to/yourname</span>
                             </div>
-                            <a id="viewProfileButton" class="view-profile-button">View Profile</a>
+                            <div class="profile-link-actions">
+                                <button type="button" id="copyProfileLinkButton" class="copy-profile-link-button">
+                                    <i class="fa-regular fa-copy"></i>
+                                    Copy Link
+                                </button>
+                                <a id="viewProfileButton" class="view-profile-button">View Profile</a>
+                            </div>
                         </div>
                         <!-- LINKS -->
                         <div class="dashboard-links-section">
@@ -243,14 +292,16 @@
                                 <label for="settingsUsername">Username</label>
                                 <div class="username-input-wrapper">
                                     <span class="username-prefix">@</span>
-                                    <input type="text" id="settingsUsername" placeholder="yourname" autocomplete="username">
+                                    <input type="text" id="settingsUsername" placeholder="yourname"
+                                        autocomplete="username">
                                 </div>
                                 <div class="input-message" id="usernameMessage">Your unique BioLink username</div>
                                 <label for="settingsEmail">Email Address</label>
                                 <div class="username-input-wrapper">
                                     <input type="text" id="settingsEmail" placeholder="email" disabled>
                                 </div>
-                                <button type="button" class="settings-primary-button" id="saveProfileButton">Save Profile</button>
+                                <button type="button" class="settings-primary-button" id="saveProfileButton">Save
+                                    Profile</button>
                             </div>
                         </div>
                     </div>
@@ -266,19 +317,24 @@
                             <div class="settings-field">
                                 <label for="newPassword">New Password</label>
                                 <div class="password-input-wrapper">
-                                    <input type="password" id="newPassword" placeholder="Enter new password" autocomplete="new-password">
-                                    <button id="showNewPassword" type="button" class="password-toggle" data-target="newPassword">Show</button>
+                                    <input type="password" id="newPassword" placeholder="Enter new password"
+                                        autocomplete="new-password">
+                                    <button id="showNewPassword" type="button" class="password-toggle"
+                                        data-target="newPassword">Show</button>
                                 </div>
                             </div>
                             <div class="settings-field">
                                 <label for="confirmNewPassword">Confirm New Password</label>
                                 <div class="password-input-wrapper">
-                                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password" autocomplete="new-password">
-                                    <button id="showConfirmNewPassword" type="button" class="password-toggle" data-target="confirmNewPassword">Show</button>
+                                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password"
+                                        autocomplete="new-password">
+                                    <button id="showConfirmNewPassword" type="button" class="password-toggle"
+                                        data-target="confirmNewPassword">Show</button>
                                 </div>
                             </div>
                             <p id="passwordChangeMessage" class="settings-message"></p>
-                            <button type="button" class="settings-primary-button" id="changePasswordButton">Change Password</button>
+                            <button type="button" class="settings-primary-button" id="changePasswordButton">Change
+                                Password</button>
                         </div>
                     </div>
                     <!-- ACCOUNT -->
@@ -318,9 +374,12 @@
                                     </div>
                                     <div class="builder-profile">
                                         <div class="settings-avatar-wrapper">
-                                            <img id="builderAvatar" class="settings-avatar" src="" alt="Profile picture">
-                                            <div id="builderAvatarPlaceholder" class="settings-avatar-placeholder">U</div>
-                                            <label for="builderAvatarProfilePic" class="avatar-edit-button">Change</label>
+                                            <img id="builderAvatar" class="settings-avatar" src=""
+                                                alt="Profile picture">
+                                            <div id="builderAvatarPlaceholder" class="settings-avatar-placeholder">U
+                                            </div>
+                                            <label for="builderAvatarProfilePic"
+                                                class="avatar-edit-button">Change</label>
                                             <input type="file" id="builderAvatarProfilePic" accept="image/*" hidden>
                                         </div>
                                         <div class="builder-fields">
@@ -330,14 +389,17 @@
                                             </div>
                                             <div class="builder-field">
                                                 <label for="builderBio">Bio</label>
-                                                <textarea id="builderBio" maxlength="160" placeholder="Tell people about yourself..."></textarea>
-                                                <span class="character-count"><span id="bioCharacterCount">0</span>/160</span>
+                                                <textarea id="builderBio" maxlength="160"
+                                                    placeholder="Tell people about yourself..."></textarea>
+                                                <span class="character-count"><span
+                                                        id="bioCharacterCount">0</span>/160</span>
                                             </div>
                                         </div>
                                     </div>
                                     <!-- SAVE -->
                                     <div class="builder-actions">
-                                        <button type="button" class="builder-save-button" id="saveBioLinkButton">Save BioLink</button>
+                                        <button type="button" class="builder-save-button" id="saveBioLinkButton">Save
+                                            BioLink</button>
                                     </div>
                                 </div>
                                 <!-- LINKS -->
@@ -347,7 +409,8 @@
                                             <h2>Links</h2>
                                             <p>Add the links you want visitors to see.</p>
                                         </div>
-                                        <div type="button" class="builder-add-button" id="addLinkHeaderButton">+ Add Links</div>
+                                        <div type="button" class="builder-add-button" id="addLinkHeaderButton">+ Add
+                                            Links</div>
                                     </div>
                                     <div id="builderLinks">
                                         <div class="builder-empty">
@@ -364,13 +427,15 @@
                                             <h2>Social Links</h2>
                                             <p>Connect your social media accounts.</p>
                                         </div>
-                                        <div type="button" class="builder-add-button" id="addSocialAccButton">+ Add Social Account</div>
+                                        <div type="button" class="builder-add-button" id="addSocialAccButton">+ Add
+                                            Social Account</div>
                                     </div>
                                     <div id="socialLinks">
                                         <div class="builder-empty">
                                             <strong>No links yet</strong>
                                             <p>Add your first link to your BioLink.</p>
-                                            <button type="button" id="emptyAddSocialLinkButton">+ Add Social Link</button>
+                                            <button type="button" id="emptyAddSocialLinkButton">+ Add Social
+                                                Link</button>
                                         </div>
                                     </div>
                                 </div>
@@ -380,28 +445,47 @@
                             <div class="builder-editor">
                                 <!-- PAGE BACKGROUND -->
                                 <!-- CHATBOT AUTO UI -->
-                                <div id="chatbotAutoUI" style="margin-top: 28px; padding: 24px; border: 1px solid #dbeafe; border-radius: 16px; background: linear-gradient(135deg, #f8fbff, #eff6ff);">
-                                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
+                                <div id="chatbotAutoUI"
+                                    style="margin-top: 28px; padding: 24px; border: 1px solid #dbeafe; border-radius: 16px; background: linear-gradient(135deg, #f8fbff, #eff6ff);">
+                                    <div
+                                        style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px;">
                                         <div>
-                                            <span style="display: inline-flex; align-items: center; gap: 6px; color: #2563eb; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px;"><i class="fa-solid fa-wand-magic-sparkles"></i> AI POWERED</span>
-                                            <h2 style="font-size: 20px; font-weight: 700; color: #111827; margin: 0 0 6px;">Chatbot Auto UI</h2>
-                                            <p style="font-size: 13px; color: #64748b; margin: 0;">Let AI design and customize your BioLink appearance.</p>
+                                            <span
+                                                style="display: inline-flex; align-items: center; gap: 6px; color: #2563eb; font-size: 11px; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px;"><i
+                                                    class="fa-solid fa-wand-magic-sparkles"></i> AI POWERED</span>
+                                            <h2
+                                                style="font-size: 20px; font-weight: 700; color: #111827; margin: 0 0 6px;">
+                                                Chatbot Auto UI</h2>
+                                            <p style="font-size: 13px; color: #64748b; margin: 0;">Let AI design and
+                                                customize your BioLink appearance.</p>
                                         </div>
                                     </div>
-                                    <div style="display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 16px;">
-                                        <div style="width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #eff6ff; color: #2563eb; border-radius: 10px; font-size: 17px;"><i class="fa-solid fa-robot"></i></div>
+                                    <div
+                                        style="display: flex; align-items: flex-start; gap: 12px; padding: 16px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 16px;">
+                                        <div
+                                            style="width: 38px; height: 38px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #eff6ff; color: #2563eb; border-radius: 10px; font-size: 17px;">
+                                            <i class="fa-solid fa-robot"></i>
+                                        </div>
                                         <div>
-                                            <strong style="display: block; font-size: 13px; color: #1f2937; margin-bottom: 5px;">Your AI Design Assistant</strong>
-                                            <p style="font-size: 12px; color: #6b7280; line-height: 1.6; margin: 0;">Describe the design you want, and let AI automatically adjust your background, colors, typography, and link styles.</p>
+                                            <strong
+                                                style="display: block; font-size: 13px; color: #1f2937; margin-bottom: 5px;">Your
+                                                AI Design Assistant</strong>
+                                            <p style="font-size: 12px; color: #6b7280; line-height: 1.6; margin: 0;">
+                                                Describe the design you want, and let AI automatically adjust your
+                                                background, colors, typography, and link styles.</p>
                                         </div>
                                     </div>
                                     <div style="position: relative;">
-                                        <textarea id="chatbotAutoUIPrompt" placeholder="Describe your ideal BioLink design... e.g. Create a minimalist dark theme with purple gradients and rounded links." style="width: 100%; min-height: 105px; resize: vertical; padding: 14px; border: 1px solid #d1d5db; border-radius: 12px; background: #ffffff; color: #1f2937; font-family: inherit; font-size: 13px; line-height: 1.6; outline: none; box-sizing: border-box;"></textarea>
+                                        <textarea id="chatbotAutoUIPrompt"
+                                            placeholder="Describe your ideal BioLink design... e.g. Create a minimalist dark theme with purple gradients and rounded links."
+                                            style="width: 100%; min-height: 105px; resize: vertical; padding: 14px; border: 1px solid #d1d5db; border-radius: 12px; background: #ffffff; color: #1f2937; font-family: inherit; font-size: 13px; line-height: 1.6; outline: none; box-sizing: border-box;"></textarea>
                                     </div>
-                                    <button type="button" id="generateChatbotUI" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; padding: 13px 18px; border: none; border-radius: 10px; background: #2563eb; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer; opacity: 1;">
+                                    <button type="button" id="generateChatbotUI"
+                                        style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 12px; padding: 13px 18px; border: none; border-radius: 10px; background: #2563eb; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer; opacity: 1;">
                                         <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Design
                                     </button>
-                                    <p style="font-size: 11px; color: #94a3b8; text-align: center; margin: 12px 0 0;">AI-generated changes will be previewed before you save them.</p>
+                                    <p style="font-size: 11px; color: #94a3b8; text-align: center; margin: 12px 0 0;">
+                                        AI-generated changes will be previewed before you save them.</p>
                                 </div>
                                 <div class="builder-card" style="margin-top: 20px;">
                                     <div class="builder-card-header">
@@ -434,19 +518,22 @@
                                         <div class="appearance-color-group">
                                             <div class="builder-field">
                                                 <label for="gradientColor1Opacity">First Color Opacity</label>
-                                                <input type="range" id="gradientColor1Opacity" min="0" max="100" value="100">
+                                                <input type="range" id="gradientColor1Opacity" min="0" max="100"
+                                                    value="100">
                                                 <span id="gradientColor1OpacityValue">100%</span>
                                             </div>
                                             <div class="builder-field">
                                                 <label for="gradientColor2Opacity">Second Color Opacity</label>
-                                                <input type="range" id="gradientColor2Opacity" min="0" max="100" value="100">
+                                                <input type="range" id="gradientColor2Opacity" min="0" max="100"
+                                                    value="100">
                                                 <span id="gradientColor2OpacityValue">100%</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="builder-field" id="imageBackgroundControl" hidden>
                                         <label for="backgroundImage">Background Image URL</label>
-                                        <input type="url" id="backgroundImage" placeholder="https://example.com/image.jpg">
+                                        <input type="url" id="backgroundImage"
+                                            placeholder="https://example.com/image.jpg">
                                         <span class="input-message">Enter a direct image URL.</span>
                                     </div>
                                     <div class="builder-field" id="backgroundImageOptions" hidden>
@@ -602,7 +689,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <button type="button" class="builder-save-button" id="saveAppearance">Save Appearance</button>
+                            <button type="button" class="builder-save-button" id="saveAppearance">Save
+                                Appearance</button>
                         </div>
                     </div>
                     <!-- LIVE PREVIEW -->
@@ -645,7 +733,8 @@
                         <!-- LINK TITLE -->
                         <div class="modal-field">
                             <label for="linkTitle">Link Title</label>
-                            <input type="text" id="linkTitle" name="title" placeholder="e.g. My Portfolio" maxlength="60" required>
+                            <input type="text" id="linkTitle" name="title" placeholder="e.g. My Portfolio"
+                                maxlength="60" required>
                         </div>
                         <!-- LINK URL -->
                         <div class="modal-field">
@@ -670,7 +759,8 @@
                     <h2 class="modal-title" id="socialAccModalTitle">Add Link</h2>
                     <p class="modal-subtitle">Add a link to your BioLink page.</p>
                 </div>
-                <button type="button" class="modal-close" id="closeSocialAccModal" aria-label="Close modal">&times;</button>
+                <button type="button" class="modal-close" id="closeSocialAccModal"
+                    aria-label="Close modal">&times;</button>
             </div>
             <!-- FORM -->
             <form id="accForm">
@@ -697,9 +787,11 @@
             <div class="modal-header">
                 <div>
                     <h2 class="modal-title" id="deleteModalTitle">Remove Link</h2>
-                    <p class="modal-subtitle" id="deleteModalMessage">This link will be permanently removed from your BioLink.</p>
+                    <p class="modal-subtitle" id="deleteModalMessage">This link will be permanently removed from your
+                        BioLink.</p>
                 </div>
-                <button type="button" class="modal-close" id="closeDeleteModal" aria-label="Close modal">&times;</button>
+                <button type="button" class="modal-close" id="closeDeleteModal"
+                    aria-label="Close modal">&times;</button>
             </div>
             <div class="modal-footer">
                 <button type="button" class="modal-btn modal-btn-secondary" id="cancelDeleteModal">Cancel</button>
@@ -711,15 +803,21 @@
     <div id="toast" class="toast"><span id="toastMessage"></span></div>
     <div id="loadingToast" class="toast">
         <span id="loadingToastMessage"></span>
-        <div class="loadingToastBar"><div id="loadingToastProgress"></div></div>
+        <div class="loadingToastBar">
+            <div id="loadingToastProgress"></div>
+        </div>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module" src="js/data_retrieve.js"></script>
     <script type="module" src="js/load_page.js"></script>
     <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/analytics.js"></script>
     <script type="module" src="js/account_settings.js"></script>
     <script type="module" src="js/biolink_edit.js"></script>
     <script type="module" src="js/biolink_edit_appearance.js"></script>
+
 </body>
+
 </html>

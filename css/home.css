@@ -792,21 +792,43 @@ body {
     color: #2563eb;
     font-size: 14px;
 }
-.view-more-links-button {
-    display: block;
-    width: 100%;
-    margin-top: 14px;
-    padding: 10px 16px;
-    border: 1px solid #dbe3ef;
-    border-radius: 10px;
-    background: #fff;
+.profile-link-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+.copy-profile-link-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    background: #eff6ff;
     color: #2563eb;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: all 0.2s ease;
 }
-.view-more-links-button:hover {
-    background: #eff6ff;
-    border-color: #bfdbfe;
+.copy-profile-link-button:hover {
+    background: #dbeafe;
 }
+.view-profile-button {
+    white-space: nowrap;
+}
+@media (max-width: 600px) {
+    .profile-link-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+    .profile-link-actions button,
+    .profile-link-actions a {
+        flex: 1;
+        justify-content: center;
+        text-align: center;
+    }
+}
+

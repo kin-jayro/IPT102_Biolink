@@ -4,6 +4,10 @@ import {
     showPageError
 } from "./load_page.js";
 import { fetchYouTubeChannel } from "./youtube_integration.js";
+import {
+    trackProfileView,
+    trackLinkClick
+} from "./analytics.js";
 // =========================
 // PROFILE PREVIEW ELEMENTS
 // =========================
@@ -65,6 +69,7 @@ async function initializePage() {
 
         bioLinkID = bioLink.id;
         appearance = bioLink.appearance || {};
+        await initializeAnalytics(bioLinkID);
 
         // GET USER'S LINKS
         const { data: links, error: linksError } = await supa
@@ -115,6 +120,31 @@ async function initializePage() {
     }
 }
 
+// =========================================
+// ANALYTICS TRACKING
+// =========================================
+
+let analyticsBioLinkId = null;
+
+export function initializeAnalytics(bioLinkId) {
+    if (!bioLinkId) {
+        console.error("Analytics: BioLink ID is missing.");
+        return;
+    }
+
+    analyticsBioLinkId = bioLinkId;
+
+    trackProfileView(bioLinkId);
+}
+
+function attachLinkTracking(element, linkId) {
+    if (!element || !analyticsBioLinkId || !linkId) return;
+
+    element.addEventListener("click", () => {
+        trackLinkClick(analyticsBioLinkId, linkId);
+    });
+}
+
 async function loadPage(biolinkData, socialLinks, otherLinks, profileLink) {
     await renderBioLinkData(biolinkData, socialLinks, otherLinks, profileLink)
 }
@@ -144,6 +174,10 @@ export function renderSocialLinks(socialAccounts) {
             </div>
         </a>
     `;
+        attachLinkTracking(
+            previewSocials.lastElementChild,
+            social.id
+        );
     });
 }
 
@@ -217,6 +251,7 @@ function renderNormalLink(link, platform, container) {
         link.link_title || platform.name || "Link";
 
     container.appendChild(linkItem);
+    attachLinkTracking(linkItem, link.id);
 
     return linkItem;
 }
@@ -354,6 +389,10 @@ function renderYouTubeLink(link, platform, container) {
         link.link_title || "YouTube Channel";
 
     container.appendChild(linkItem);
+    attachLinkTracking(
+        linkItem.querySelector(".youtube-channel-header"),
+        link.id
+    );
     loadYouTubePreview(linkItem, url);
     return linkItem;
 }
@@ -410,6 +449,10 @@ function renderSpotifyLink(link, platform, container) {
         iframe.style.border = "none";
         iframe.style.boxSizing = "border-box";
         container.appendChild(linkItem);
+        attachLinkTracking(
+            linkItem.querySelector(".spotify-channel-header"),
+            link.id
+        );
         return linkItem;
     } catch (error) {
         console.error("Spotify Embed Error:", error);
@@ -474,6 +517,10 @@ function renderTikTokLink(link, platform, container) {
         iframe.style.border = "none";
         iframe.style.boxSizing = "border-box";
         container.appendChild(linkItem);
+        attachLinkTracking(
+            linkItem.querySelector(".tiktok-video-header"),
+            link.id
+        );
         return linkItem;
     } catch (error) {
         console.error("TikTok Embed Error:", error);
@@ -578,6 +625,10 @@ function renderTikTokAccount(link, platform, container) {
 
         // Append card before loading TikTok's embed script
         container.appendChild(linkItem);
+        attachLinkTracking(
+            linkItem.querySelector(".tiktok-account-header"),
+            link.id
+        );
 
         const script = document.createElement("script");
         script.src = "https://www.tiktok.com/embed.js";

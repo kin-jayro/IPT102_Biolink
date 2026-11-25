@@ -39,9 +39,6 @@ const generateChatbotUI = document.getElementById("generateChatbotUI");
 const saveAppearanceButton = document.getElementById("saveAppearance");
 let bioLinkID = null
 
-
-resizeProfileCard();
-window.addEventListener("resize", resizeProfileCard);
 initializeOpacityControls();
 
 function getColorWithOpacity(color, opacity) {

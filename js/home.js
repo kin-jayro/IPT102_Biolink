@@ -7,6 +7,7 @@ import { renderSingleLink, renderSingleSocialLink, builderLinks, socialLinks, re
 import { dashboardDataPromise } from "./data_retrieve.js";
 import { loadAppearance } from "./biolink_edit_appearance.js"
 import { detectSocialPlatform } from "./biolink_edit.js"
+import { loadAnalytics } from "./analytics.js";
 import {
     hidePageLoading,
     showPageError
@@ -43,6 +44,7 @@ const userName = document.getElementById("userName");
 const userEmail = document.getElementById("userEmail");
 const userAvatar = document.getElementById("userAvatar");
 const avatarPlaceholder = document.getElementById("avatarPlaceholder");
+const copyProfileLinkButton = document.getElementById("copyProfileLinkButton");
 
 const createBioLinkView =
     document.getElementById("createBioLinkView");
@@ -68,8 +70,33 @@ async function initializeDashboard() {
     userId = result.userId
     bioLinkID = result.bioLink.id
     renderDashboardUser(result.profile)
-    renderLinks(links)
+    const analyticsData = await getLinkAnalytics(bioLinkID);
+    await loadAnalytics(bioLinkID)
+    renderLinks(links, analyticsData);
 }
+
+copyProfileLinkButton.addEventListener("click", async () => {
+    const fullURL = `http://127.0.0.1:5500/profile.html?id=${userId}`;
+
+    try {
+        await navigator.clipboard.writeText(fullURL);
+
+        copyProfileLinkButton.innerHTML = `
+            <i class="fa-solid fa-check"></i>
+            Copied!
+        `;
+
+        setTimeout(() => {
+            copyProfileLinkButton.innerHTML = `
+                <i class="fa-regular fa-copy"></i>
+                Copy Link
+            `;
+        }, 2000);
+
+    } catch (error) {
+        console.error("Failed to copy profile link:", error);
+    }
+});
 
 function renderDashboardUser(profile) {
     if (!profile) return;
@@ -95,31 +122,55 @@ function renderDashboardUser(profile) {
     }
 }
 
-function renderLinks(links) {
+function renderLinks(links, analyticsData = []) {
     dashboardLinkList.innerHTML = "";
 
     links.forEach(link => {
         const linkItem = document.createElement("div");
         const title = link.link_title || "Social Account";
 
+        // Get analytics clicks for this specific link
+        const totalClicks = analyticsData.filter(event =>
+            event.link_id === link.id &&
+            event.event_type === "link_click"
+        ).length;
+
         linkItem.className = "dashboard-link-item";
         linkItem.dataset.id = link.id;
 
         linkItem.innerHTML = `
             <div class="dashboard-link-info">
-                <strong>${title}</strong>
-                <span>${link.link}</span>
+                <strong class="dashboard-link-title"></strong>
+                <span class="dashboard-link-url"></span>
             </div>
+
             <div class="dashboard-link-stats">
                 <span class="visit-count">
-                    <strong>${link.visit_count}</strong>
+                    <strong>${totalClicks}</strong>
                     visits
                 </span>
             </div>
         `;
 
+        linkItem.querySelector(".dashboard-link-title").textContent = title;
+        linkItem.querySelector(".dashboard-link-url").textContent = link.link || "";
+
         dashboardLinkList.appendChild(linkItem);
     });
+}
+async function getLinkAnalytics(bioLinkId) {
+    const { data, error } = await supa
+        .from("analytics_events")
+        .select("link_id, event_type, created_at")
+        .eq("bio_link_id", bioLinkId)
+        .eq("event_type", "link_click");
+
+    if (error) {
+        console.error("Unable to retrieve link analytics:", error);
+        return [];
+    }
+
+    return data || [];
 }
 function showView(view) {
 
