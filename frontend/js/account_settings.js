@@ -70,7 +70,7 @@ async function updateProfileData() {
         formData.append("profile_picture", selectedProfilePicture);
     }
     showSavingToast("Updating...");
-    const response = await fetch("http://127.0.0.1:8000/api/update-profile/", {
+    const response = await fetch("https://biolink-backend-nxhq.onrender.com/api/update-profile/", {
         method: "POST",
         headers: {
             Authorization: `Bearer ${accessToken}`

@@ -154,7 +154,7 @@ async function generateChatbotDesign() {
         const session = sessionData.session;
         if (!session) throw new Error("Your session has expired. Please log in again.");
         // Send prompt to Django
-        const response = await fetch("http://127.0.0.1:8000/api/generate-appearance/", {
+        const response = await fetch("https://biolink-backend-nxhq.onrender.com/api/generate-appearance/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

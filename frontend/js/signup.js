@@ -258,7 +258,7 @@ async function validateSignup(username, profileSlug, email) {
     });
 
     const response = await fetch(
-        `http://127.0.0.1:8000/api/validate-signup/?${params}`
+        `https://biolink-backend-nxhq.onrender.com/api/validate-signup/?${params}`
     );
 
     if (!response.ok) {
@@ -381,7 +381,7 @@ async function uploadProfilePicture(accessToken) {
     const formData = new FormData();
     formData.append("profile_picture", selectedProfilePicture);
     const response = await fetch(
-        "http://127.0.0.1:8000/api/upload-profile-picture/",
+        "https://biolink-backend-nxhq.onrender.com/api/upload-profile-picture/",
         {
             method: "POST",
             headers: {

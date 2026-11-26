@@ -14,7 +14,7 @@ async function fetchDashboardData() {
             console.error("You are not logged in.");
             return;
         }
-        const response = await fetch("http://127.0.0.1:8000/api/youtube/channel/", {
+        const response = await fetch("https://biolink-backend-nxhq.onrender.com/api/youtube/channel/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -32,7 +32,7 @@ async function fetchDashboardData() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8000/api/dashboard-user-data/",
+            "https://biolink-backend-nxhq.onrender.com/api/dashboard-user-data/",
             {
                 method: "GET",
                 headers: {

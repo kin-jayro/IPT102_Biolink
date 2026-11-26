@@ -11,7 +11,7 @@ export async function fetchYouTubeChannel(channelUrl) {
         }
 
         const response = await fetch(
-            "http://127.0.0.1:8000/api/youtube/channel/",
+            "https://biolink-backend-nxhq.onrender.com/api/youtube/channel/",
             {
                 method: "POST",
                 headers: {
