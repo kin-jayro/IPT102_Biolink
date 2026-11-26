@@ -195,10 +195,14 @@ STORAGES = {
 # ============================================================
 # CORS CONFIGURATION
 # ============================================================
-
 CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
+    "https://biolink-7gw.pages.dev",
+]
+
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://[a-z0-9-]+\.biolink-7gw\.pages\.dev$",
 ]
 
 FRONTEND_URL = os.getenv("FRONTEND_URL")
