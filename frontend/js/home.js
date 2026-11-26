@@ -76,7 +76,7 @@ async function initializeDashboard() {
 }
 
 copyProfileLinkButton.addEventListener("click", async () => {
-    const fullURL = `https://biolink-backend-nxhq.onrender.com/profile.html?id=${userId}`;
+    const fullURL = `https://biolink.pages.dev/profile.html?id=${userId}`;
 
     try {
         await navigator.clipboard.writeText(fullURL);

@@ -965,6 +965,7 @@ async function updateBiolink(userId) {
     } finally {
         saveBioLinkButton.disabled = false;
         saveBioLinkButton.textContent = "Save Changes";
+        hideSavingToast()
         showToast("Bio Link Updated");
     }
 }
@@ -1016,6 +1017,7 @@ async function uploadUpdatedProfilePicture(userId) {
         });
     if (error) {
         console.error("Supabase Storage error:", error);
+        hideSavingToast()
         showToast("Error Updating.");
         return null;
     }
