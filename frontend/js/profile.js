@@ -67,6 +67,12 @@ async function initializePage() {
             return;
         }
 
+        if (bioLink.status === "draft" || bioLink.status === "Draft") {
+            console.error("BioLink profile not ready.");
+            showPageError();
+            return;
+        }
+
         bioLinkID = bioLink.id;
         appearance = bioLink.appearance || {};
         await initializeAnalytics(bioLinkID);

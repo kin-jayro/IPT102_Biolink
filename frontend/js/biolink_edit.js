@@ -74,6 +74,7 @@ const deleteModalMessage = document.getElementById("deleteModalMessage");
 const confirmDeleteButton = document.getElementById("confirmDeleteModal");
 const cancelDeleteButton = document.getElementById("cancelDeleteModal");
 const closeDeleteButton = document.getElementById("closeDeleteModal");
+const bioLinkStatus = document.getElementById("bioLinkStatus");
 let pendingDeleteId = null;
 let pendingDeleteType = null;
 let bioLinkID = null
@@ -95,6 +96,7 @@ async function initializePage() {
             otherLinks.push(link);
         }
     });
+    bioLinkStatus.value = userData.bioLink.status || "draft";
 
     console.log("User ID:", userId);
     console.log("BioLink ID:", bioLinkID);
@@ -981,7 +983,8 @@ async function insertDataToDB(type) {
             link: url,
             link_title: title,
             bio_link_id: bioLinkID,
-            type: type
+            type: type,
+            status: bioLinkStatus.value
         })
         .select();
     if (error) {

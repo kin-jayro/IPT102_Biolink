@@ -24,7 +24,14 @@ class BioLink(models.Model):
     link = models.TextField(null=True, blank=True)
     default_pfp = models.TextField(null=True, blank=True)
     pfp = models.TextField(null=True, blank=True)
-
+    status = models.CharField(
+        max_length=10,
+        choices=[
+            ("draft", "Draft"),
+            ("active", "Active"),
+        ],
+        default="draft"
+    )
     class Meta:
         managed = False
         db_table = "bio_link"
