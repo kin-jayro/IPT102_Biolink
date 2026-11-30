@@ -953,7 +953,8 @@ async function updateBiolink(userId) {
         const updateData = {
             name: bioLinkUserName,
             bio_description: bioLinkDescription,
-            lastUpdated: new Date().toISOString()
+            lastUpdated: new Date().toISOString(),
+            status: bioLinkStatus.value
         };
         if (selectedProfilePicture !== null) {
             const biolinkPfp = await uploadUpdatedProfilePicture(userId);
@@ -995,7 +996,6 @@ async function insertDataToDB(type) {
             link_title: title,
             bio_link_id: bioLinkID,
             type: type,
-            status: bioLinkStatus.value
         })
         .select();
     if (error) {
