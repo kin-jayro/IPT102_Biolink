@@ -758,36 +758,38 @@ async function toggleFeaturedLink(link) {
 }
 export async function renderSingleLink(link) {
     const url = link.link || "";
+    const isValid = validateLinkURL(url);
     const platform = detectSocialPlatform(url);
-    const isYouTube = platform.name === "YouTube";
-    // Remove the existing builder card.
-    const existing = builderLinks.querySelector(`[data-id="${link.id}"]`)?.closest(".social-link-item");
-    existing?.remove();
-    // Create builder card.
     const linkItem = document.createElement("div");
-    linkItem.className = validateLinkURL(url)
+    linkItem.className = isValid
         ? "social-link-item"
         : "social-link-item invalid-link";
     linkItem.innerHTML = `
-        <div class="builder-card">
-            <div class="social-link-info">
-                <div class="social-platform-icon">
-                    <i class="${platform.icon}"></i>
+            <div class="builder-card">
+                <div class="social-link-info">
+                    <div class="social-platform-icon">
+                        <i class="${platform.icon}"></i>
+                    </div>
+                    <div class="social-link-details">
+                        <strong></strong>
+                        <span></span>
+                    </div>
                 </div>
-                <div class="social-link-details">
-                    <strong></strong>
-                    <span></span>
+                <div class="link-control-button">
+                    <button type="button" class="link-button edit-soc-link-button" data-id="${link.id}">Edit</button>
+                    <button type="button" class="link-button feature-link-button" data-id="${link.id}">${link.is_featured ? "Unpin" : "Pin"}</button>
+                    <button type="button" class="link-button delete-soc-link-button" data-id="${link.id}">Remove</button>
                 </div>
             </div>
-            <div class="link-control-button">
-                <button type="button" class="link-button edit-soc-link-button" data-id="${link.id}">Edit</button>
-<button type="button" class="link-button feature-link-button ${link.is_featured ? "is-featured" : ""}" data-id="${link.id}">
-    <i class="fa-solid fa-thumbtack"></i>
-    <span>${link.is_featured ? "Unpin" : "Pin"}</span>
-</button>                <button type="button" class="link-button delete-soc-link-button" data-id="${link.id}">Remove</button>
-            </div>
-        </div>
-    `;
+        `;
+    linkItem.querySelector("strong").textContent = link.link_title || platform.name || "";
+    linkItem.querySelector("span").textContent = url;
+    linkItem.querySelector(".edit-soc-link-button").addEventListener("click", () => {
+        openEditLinkModal(link);
+    });
+    linkItem.querySelector(".delete-soc-link-button").addEventListener("click", () => {
+        openDeleteModal(link);
+    });
     linkItem.querySelector(".feature-link-button").addEventListener("click", async () => {
         const button = linkItem.querySelector(".feature-link-button");
         button.disabled = true;
@@ -798,85 +800,8 @@ export async function renderSingleLink(link) {
             button.disabled = false;
         }
     });
-    linkItem.querySelector("strong").textContent = link.link_title || platform.name || "";
-    linkItem.querySelector("span").textContent = url;
-    linkItem.querySelector(".edit-soc-link-button").addEventListener("click", () => openEditLinkModal(link));
-    linkItem.querySelector(".delete-soc-link-button").addEventListener("click", () => openDeleteModal(link));
     builderLinks.appendChild(linkItem);
-    // Remove existing preview.
-    const existingPreview = previewLinks.querySelector(`[data-id="${link.id}"]`);
-    existingPreview?.remove();
-    // Create preview using the same element type as renderLinks().
-    const previewLinkItem = document.createElement(isYouTube ? "div" : "a");
-    previewLinkItem.className = isYouTube
-        ? "preview-link youtube-preview-link"
-        : "preview-link";
-    previewLinkItem.dataset.id = link.id;
-    previewLinkItem.dataset.linkId = link.id;
-    if (!isYouTube) {
-        previewLinkItem.href = url.startsWith("http") ? url : `https://${url}`;
-        previewLinkItem.target = "_blank";
-        previewLinkItem.rel = "noopener noreferrer";
-    }
-    if (isYouTube) {
-        previewLinkItem.dataset.platform = "youtube";
-        previewLinkItem.dataset.youtubeUrl = url;
-        previewLinkItem.innerHTML = `
-            <div class="youtube-link-content">
-                <a class="youtube-channel-header" target="_blank" rel="noopener noreferrer">
-                    <div class="preview-link-icon">
-                        <i class="${platform.icon}"></i>
-                    </div>
-                    <div class="preview-link-details">
-                        <strong class="link-title"></strong>
-                        <span class="youtube-channel-name">YouTube Channel</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
-                </a>
-                <div class="youtube-channel-profile" hidden>
-                    <img class="youtube-channel-avatar" src="" alt="Channel profile">
-                    <div class="youtube-channel-info">
-                        <strong class="youtube-channel-title"></strong>
-                        <span class="youtube-subscriber-count"></span>
-                    </div>
-                </div>
-                <div class="youtube-recent-videos" hidden>
-                    <div class="youtube-section-heading">
-                        <strong>Recent Videos</strong>
-                        <span>Latest uploads</span>
-                    </div>
-                    <div class="youtube-videos-carousel">
-                        <div class="youtube-videos-track"></div>
-                    </div>
-                </div>
-                <div class="youtube-error-message" hidden>
-                    <i class="fa-brands fa-youtube"></i>
-                    <span class="youtube-error-text"></span>
-                </div>
-            </div>
-        `;
-        const channelHeader = previewLinkItem.querySelector(".youtube-channel-header");
-        channelHeader.href = url.startsWith("http") ? url : `https://${url}`;
-        previewLinkItem.querySelector(".link-title").textContent = link.link_title || "YouTube Channel";
-    } else {
-        previewLinkItem.innerHTML = `
-            <div class="preview-link-info">
-                <div class="preview-link-icon">
-                    <i class="${platform.icon}"></i>
-                </div>
-                <div class="preview-link-details">
-                    <strong class="link-title"></strong>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square preview-link-arrow"></i>
-            </div>
-        `;
-        previewLinkItem.querySelector(".link-title").textContent =
-            link.link_title || platform.name || "Link";
-    }
-    previewLinks.appendChild(previewLinkItem);
-    if (isYouTube) {
-        await loadYouTubePreview(previewLinkItem, url);
-    }
+    renderPreviewLink(link, previewLinks);
 }
 function validateLinkURL(url) {
     try {
