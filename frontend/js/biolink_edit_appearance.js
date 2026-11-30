@@ -285,7 +285,7 @@ function updateTypographyAppearance() {
 
     // Apply color to profile text
     const profileText = previewCard.querySelectorAll(
-        "#previewName, #previewUsername, #previewBio, #previewBrand"
+        "#previewName, #previewUsername, #previewBio"
     );
     profileText.forEach(element => {
         element.style.color = appearanceTextColor.value;
