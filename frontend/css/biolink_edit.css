@@ -94,7 +94,7 @@
 .builder-preview-wrapper { position: sticky; top: 24px; display: flex; flex-direction: column; align-items: center; }
 .preview-label { align-self: flex-start; margin-bottom: 12px; font-size: 11px; font-weight: 750; letter-spacing: 0.12em; color: #6b7280; }
 /* ========================================================= PHONE / BIOLINK PREVIEW ========================================================= */
-.biolink-preview { position: fixed; width: 100%; max-width: 360px; height: 710px; min-height: 310px; max-height: 710px; box-sizing: border-box; padding: 38px 24px 24px; border: 1px solid #dbe3ef; border-radius: 26px; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%, #f8fafc 100%); box-shadow: 0 15px 40px rgba(15, 23, 42, 0.1), 0 3px 10px rgba(15, 23, 42, 0.05); overflow-x: hidden; overflow-y: auto; }
+.biolink-preview { position: relative; width: 100%; max-width: 360px; height: 710px; min-height: 310px; max-height: 710px; box-sizing: border-box; padding: 38px 24px 24px; border: 1px solid #dbe3ef; border-radius: 26px; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 45%, #f8fafc 100%); box-shadow: 0 15px 40px rgba(15, 23, 42, 0.1), 0 3px 10px rgba(15, 23, 42, 0.05); overflow-x: hidden; overflow-y: auto; }
 .biolink-preview { scrollbar-width: none; -ms-overflow-style: none; }
 .biolink-preview::-webkit-scrollbar { display: none; }
 /* ========================================================= PREVIEW PROFILE ========================================================= */
@@ -110,7 +110,8 @@
 .preview-link { width: 100%; min-height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid #e5e7eb; border-radius: 11px; background: #ffffff; color: #111827; font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
 .preview-link:hover { transform: translateY(-2px); border-color: #bfdbfe; box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08); }
 .preview-link-info { display: flex; align-items: center; gap: 12px; width: 100%; }
-.builder-preview-wrapper { width: 100%; height: auto; }
+.builder-preview-wrapper { width: 100%; height: auto;     position: relative;
+    z-index: 1;}
 .preview-profile,
 .preview-socials,
 .preview-links,
