@@ -68,8 +68,8 @@ async function initializePage() {
         }
 
         if (bioLink.status === "draft" || bioLink.status === "Draft") {
-            console.error("BioLink profile not ready.");
-            showPageError();
+            console.error("BioLink profile not ready. Please try again later.")
+            showPageError("This Bioink Page is not yet ready. ");
             return;
         }
 
