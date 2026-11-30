@@ -14,7 +14,9 @@
 #previewCard {
     position: relative;
     isolation: isolate;
+    overflow: hidden;
 }
+
 #previewCard::before {
     content: "";
     position: absolute;
@@ -22,6 +24,7 @@
     background-image: var(--preview-bg-image);
     background-size: cover;
     background-position: center;
+    background-attachment: local;
     opacity: var(--background-img-opacity, 1);
     z-index: -1;
     border-radius: inherit;
