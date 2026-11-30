@@ -158,63 +158,24 @@ function renderLinks(links, analyticsData = []) {
         dashboardLinkList.appendChild(linkItem);
     });
 }
-function updateDashboardLinkList(payload) {
-    // INSERT
-    if (payload.eventType === "INSERT") {
-        const link = payload.new;
-        const linkItem = document.createElement("div");
+function updateDashboardLinkVisits(payload) {
+    if (payload.eventType !== "INSERT") return;
 
-        linkItem.className = "dashboard-link-item";
-        linkItem.dataset.id = link.id;
+    const event = payload.new;
 
-        linkItem.innerHTML = `
-            <div class="dashboard-link-info">
-                <strong class="dashboard-link-title"></strong>
-                <span class="dashboard-link-url"></span>
-            </div>
-            <div class="dashboard-link-stats">
-                <span class="visit-count">
-                    <strong>0</strong>
-                    visits
-                </span>
-            </div>
-        `;
+    if (event.event_type !== "link_click" || !event.link_id) return;
 
-        linkItem.querySelector(".dashboard-link-title").textContent =
-            link.link_title || "Social Account";
+    const linkItem = dashboardLinkList.querySelector(
+        `[data-id="${event.link_id}"]`
+    );
 
-        linkItem.querySelector(".dashboard-link-url").textContent =
-            link.link || "";
+    if (!linkItem) return;
 
-        dashboardLinkList.appendChild(linkItem);
-    }
+    const visitCount = linkItem.querySelector(".visit-count strong");
 
-    // UPDATE
-    else if (payload.eventType === "UPDATE") {
-        const link = payload.new;
-
-        const linkItem = dashboardLinkList.querySelector(
-            `[data-id="${link.id}"]`
-        );
-
-        if (!linkItem) return;
-
-        linkItem.querySelector(".dashboard-link-title").textContent =
-            link.link_title || "Social Account";
-
-        linkItem.querySelector(".dashboard-link-url").textContent =
-            link.link || "";
-    }
-
-    // DELETE
-    else if (payload.eventType === "DELETE") {
-        const link = payload.old;
-
-        const linkItem = dashboardLinkList.querySelector(
-            `[data-id="${link.id}"]`
-        );
-
-        linkItem?.remove();
+    if (visitCount) {
+        visitCount.textContent =
+            Number(visitCount.textContent || 0) + 1;
     }
 }
 async function getLinkAnalytics(bioLinkId) {
@@ -426,7 +387,7 @@ async function subscribeToBioLinkRealtime(bioLinkID, userId) {
                 } else {
                     renderSingleLink(newLink);
                 }
-                
+
                 showToast("Link Added!");
             }
             if (payload.eventType === "UPDATE") {
@@ -542,6 +503,18 @@ async function subscribeToBioLinkRealtime(bioLinkID, userId) {
                 updateUserUI(payload.new);
             }
         })
+        .on(
+            "postgres_changes",
+            {
+                event: "INSERT",
+                schema: "public",
+                table: "analytics_events",
+                filter: `bio_link_id=eq.${bioLinkID}`
+            },
+            (payload) => {
+                updateDashboardLinkVisits(payload);
+            }
+        )
         .subscribe((status, error) => {
             console.log("BioLink Realtime status:", status);
             if (error) {
