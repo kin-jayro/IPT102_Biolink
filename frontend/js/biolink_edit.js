@@ -75,6 +75,17 @@ const confirmDeleteButton = document.getElementById("confirmDeleteModal");
 const cancelDeleteButton = document.getElementById("cancelDeleteModal");
 const closeDeleteButton = document.getElementById("closeDeleteModal");
 const bioLinkStatus = document.getElementById("bioLinkStatus");
+bioLinkStatus.addEventListener("change", function () {
+    const status = this.value;
+
+    console.log("BioLink status changed:", status);
+
+    if (status === "Draft") {
+        showToast("BioLink set to Draft.");
+    } else if (status === "Active") {
+        showToast("BioLink set to Active.");
+    }
+});
 let pendingDeleteId = null;
 let pendingDeleteType = null;
 let bioLinkID = null
