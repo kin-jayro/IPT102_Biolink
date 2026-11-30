@@ -158,6 +158,65 @@ function renderLinks(links, analyticsData = []) {
         dashboardLinkList.appendChild(linkItem);
     });
 }
+function updateDashboardLinkList(payload) {
+    // INSERT
+    if (payload.eventType === "INSERT") {
+        const link = payload.new;
+        const linkItem = document.createElement("div");
+
+        linkItem.className = "dashboard-link-item";
+        linkItem.dataset.id = link.id;
+
+        linkItem.innerHTML = `
+            <div class="dashboard-link-info">
+                <strong class="dashboard-link-title"></strong>
+                <span class="dashboard-link-url"></span>
+            </div>
+            <div class="dashboard-link-stats">
+                <span class="visit-count">
+                    <strong>0</strong>
+                    visits
+                </span>
+            </div>
+        `;
+
+        linkItem.querySelector(".dashboard-link-title").textContent =
+            link.link_title || "Social Account";
+
+        linkItem.querySelector(".dashboard-link-url").textContent =
+            link.link || "";
+
+        dashboardLinkList.appendChild(linkItem);
+    }
+
+    // UPDATE
+    else if (payload.eventType === "UPDATE") {
+        const link = payload.new;
+
+        const linkItem = dashboardLinkList.querySelector(
+            `[data-id="${link.id}"]`
+        );
+
+        if (!linkItem) return;
+
+        linkItem.querySelector(".dashboard-link-title").textContent =
+            link.link_title || "Social Account";
+
+        linkItem.querySelector(".dashboard-link-url").textContent =
+            link.link || "";
+    }
+
+    // DELETE
+    else if (payload.eventType === "DELETE") {
+        const link = payload.old;
+
+        const linkItem = dashboardLinkList.querySelector(
+            `[data-id="${link.id}"]`
+        );
+
+        linkItem?.remove();
+    }
+}
 async function getLinkAnalytics(bioLinkId) {
     const { data, error } = await supa
         .from("analytics_events")
@@ -358,6 +417,7 @@ async function subscribeToBioLinkRealtime(bioLinkID, userId) {
             filter: `bio_link_id=eq.${bioLinkID}`
         }, (payload) => {
             console.log("Link changed:", payload);
+            updateDashboardLinkList(payload);
             if (payload.eventType === "INSERT") {
                 const newLink = payload.new;
                 if (newLink.type === "Social") {
@@ -366,7 +426,7 @@ async function subscribeToBioLinkRealtime(bioLinkID, userId) {
                 } else {
                     renderSingleLink(newLink);
                 }
-
+                
                 showToast("Link Added!");
             }
             if (payload.eventType === "UPDATE") {
