@@ -378,7 +378,6 @@ async function subscribeToBioLinkRealtime(bioLinkID, userId) {
             filter: `bio_link_id=eq.${bioLinkID}`
         }, (payload) => {
             console.log("Link changed:", payload);
-            updateDashboardLinkList(payload);
             if (payload.eventType === "INSERT") {
                 const newLink = payload.new;
                 if (newLink.type === "Social") {
@@ -388,6 +387,7 @@ async function subscribeToBioLinkRealtime(bioLinkID, userId) {
                     renderSingleLink(newLink);
                 }
 
+                
                 showToast("Link Added!");
             }
             if (payload.eventType === "UPDATE") {
