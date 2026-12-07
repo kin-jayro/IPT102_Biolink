@@ -603,3 +603,192 @@ def test_unsplash(request):
             "success": False,
             "error": str(e)
         }, status=500)
+
+def get_supabase_authenticated_user(request):
+    """
+    Validate the Supabase access token and return the authenticated user ID.
+    """
+    supabase_url = os.getenv("SUPABASE_URL", "").rstrip("/")
+    supabase_key = os.getenv("SUPABASE_ANON_KEY", "")
+
+    auth_header = request.headers.get("Authorization", "")
+
+    if not auth_header.startswith("Bearer "):
+        return None, None, None
+
+    access_token = auth_header.split(" ", 1)[1].strip()
+
+    if not supabase_url or not supabase_key or not access_token:
+        return None, None, None
+
+    try:
+        response = requests.get(
+            f"{supabase_url}/auth/v1/user",
+            headers={
+                "apikey": supabase_key,
+                "Authorization": f"Bearer {access_token}"
+            },
+            timeout=10
+        )
+
+        if not response.ok:
+            return None, None, None
+
+        user = response.json()
+
+        return user.get("id"), supabase_url, {
+            "apikey": supabase_key,
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json"
+        }
+
+    except requests.RequestException as error:
+        print("Supabase authentication error:", error)
+        return None, None, None
+
+
+@csrf_exempt
+@require_POST
+def save_appearance(request):
+    try:
+        # Authenticate user
+        user_id, supabase_url, headers = get_supabase_authenticated_user(request)
+
+        if not user_id:
+            return JsonResponse({
+                "success": False,
+                "message": "Authentication required."
+            }, status=401)
+
+        # Parse request body
+        try:
+            data = json.loads(request.body)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            return JsonResponse({
+                "success": False,
+                "message": "Invalid request data."
+            }, status=400)
+
+        bio_link_id = data.get("bioLinkId")
+        appearance = data.get("appearance")
+
+        if not bio_link_id or not isinstance(appearance, dict):
+            return JsonResponse({
+                "success": False,
+                "message": "Missing BioLink ID or appearance settings."
+            }, status=400)
+
+        # Update only the authenticated user's BioLink
+        response = requests.patch(
+            f"{supabase_url}/rest/v1/bio_link",
+            params={
+                "id": f"eq.{bio_link_id}",
+                "owner_id": f"eq.{user_id}"
+            },
+            headers={
+                **headers,
+                "Prefer": "return=representation"
+            },
+            json={
+                "appearance": appearance
+            },
+            timeout=15
+        )
+
+        response.raise_for_status()
+
+        updated_data = response.json()
+
+        if not updated_data:
+            return JsonResponse({
+                "success": False,
+                "message": "BioLink not found or access denied."
+            }, status=404)
+
+        return JsonResponse({
+            "success": True,
+            "message": "Appearance saved successfully!",
+            "appearance": updated_data[0].get("appearance")
+        })
+
+    except requests.RequestException as error:
+        print("Save Appearance Error:", error)
+
+        return JsonResponse({
+            "success": False,
+            "message": "Failed to save appearance."
+        }, status=502)
+
+    except Exception as error:
+        print("Unexpected Save Appearance Error:", error)
+
+        return JsonResponse({
+            "success": False,
+            "message": "Something went wrong."
+        }, status=500)
+
+
+@require_GET
+def load_appearance(request):
+    try:
+        # Authenticate user
+        user_id, supabase_url, headers = get_supabase_authenticated_user(request)
+
+        if not user_id:
+            return JsonResponse({
+                "success": False,
+                "message": "Authentication required."
+            }, status=401)
+
+        bio_link_id = request.GET.get("bioLinkId", "").strip()
+
+        if not bio_link_id:
+            return JsonResponse({
+                "success": False,
+                "message": "BioLink ID is required."
+            }, status=400)
+
+        # Retrieve appearance belonging to the authenticated user
+        response = requests.get(
+            f"{supabase_url}/rest/v1/bio_link",
+            params={
+                "id": f"eq.{bio_link_id}",
+                "owner_id": f"eq.{user_id}",
+                "select": "appearance"
+            },
+            headers=headers,
+            timeout=15
+        )
+
+        response.raise_for_status()
+
+        result = response.json()
+
+        if not result:
+            return JsonResponse({
+                "success": False,
+                "message": "BioLink not found or access denied."
+            }, status=404)
+
+        appearance = result[0].get("appearance") or {}
+
+        return JsonResponse({
+            "success": True,
+            "appearance": appearance
+        })
+
+    except requests.RequestException as error:
+        print("Load Appearance Error:", error)
+
+        return JsonResponse({
+            "success": False,
+            "message": "Unable to load saved appearance."
+        }, status=502)
+
+    except Exception as error:
+        print("Unexpected Load Appearance Error:", error)
+
+        return JsonResponse({
+            "success": False,
+            "message": "Something went wrong."
+        }, status=500)

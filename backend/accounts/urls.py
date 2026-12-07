@@ -11,5 +11,7 @@ urlpatterns = [
     path("generate-appearance/", generate_biolink_appearance, name="generate_biolink_appearance"),
     path("test-unsplash/", test_unsplash, name="test_unsplash"),
     path("youtube/channel/", get_youtube_channel, name="get_youtube_channel"),
+    path("save-appearance/", save_appearance, name="save_appearance"),
+    path("load-appearance/", load_appearance, name="load_appearance"),
 ]
 

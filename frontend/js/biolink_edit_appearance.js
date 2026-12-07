@@ -413,29 +413,48 @@ function getAppearanceSettings() {
 
     return appearance;
 }
-
 async function saveAppearance(bioLinkId) {
     try {
         const appearance = getAppearanceSettings();
 
-        const { data, error } = await supa
-            .from("bio_link")
-            .update({
+        // Get authenticated Supabase session
+        const { data: { session }, error: sessionError } =
+            await supa.auth.getSession();
+
+        if (sessionError || !session) {
+            throw new Error("Authentication required.");
+        }
+
+        // Send appearance settings to Django
+        const response = await fetch("https://biolink-backend-nxhq.onrender.com/api/save-appearance/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${session.access_token}`
+            },
+            body: JSON.stringify({
+                bioLinkId: bioLinkId,
                 appearance: appearance
             })
-            .eq("id", bioLinkId)
-            .select();
+        });
 
-        if (error) throw error;
+        const result = await response.json();
 
-        console.log("Appearance saved:", data);
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Failed to save appearance.");
+        }
+
+        console.log("Appearance saved:", result.appearance);
+
         showToast("Appearance saved successfully!");
 
         return true;
 
     } catch (error) {
         console.error("Save Appearance Error:", error);
-        showToast("Failed to save appearance.");
+
+        showToast(error.message || "Failed to save appearance.");
+
         return false;
     }
 }
@@ -443,27 +462,56 @@ async function saveAppearance(bioLinkId) {
 export async function loadAppearance(bioLinkID) {
     try {
         console.log("Loading appearance for:", bioLinkID);
-        const { data, error } = await supa
-            .from("bio_link")
-            .select("appearance")
-            .eq("id", bioLinkID)
-            .single();
-        if (error) throw error;
-        const appearance = data?.appearance;
+
+        // Get authenticated Supabase session
+        const { data: { session }, error: sessionError } =
+            await supa.auth.getSession();
+
+        if (sessionError || !session) {
+            throw new Error("Authentication required.");
+        }
+
+        // Request appearance from Django
+        const response = await fetch(
+            `https://biolink-backend-nxhq.onrender.com/api/load-appearance/?bioLinkId=${encodeURIComponent(bioLinkID)}`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${session.access_token}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to load appearance.");
+        }
+
+        const appearance = result.appearance;
+
         if (!appearance || Object.keys(appearance).length === 0) {
             console.log("No saved appearance. Using defaults.");
             return;
         }
+
         // Restore control values
         appearanceFields.forEach(field => {
             const element = document.getElementById(field);
-            if (element && appearance[field] !== undefined && appearance[field] !== null) {
+
+            if (
+                element &&
+                appearance[field] !== undefined &&
+                appearance[field] !== null
+            ) {
                 element.value = appearance[field];
+
                 element.dispatchEvent(new Event("input", {
                     bubbles: true
                 }));
             }
         });
+
         // Update opacity labels
         [
             "backgroundOpacity",
@@ -482,22 +530,28 @@ export async function loadAppearance(bioLinkID) {
         });
 
         // Update border labels
-        const borderWidthLabel = document.getElementById("linkBorderWidthValue");
-        const borderRadiusLabel = document.getElementById("linkBorderRadiusValue");
+        const borderWidthLabel =
+            document.getElementById("linkBorderWidthValue");
+
+        const borderRadiusLabel =
+            document.getElementById("linkBorderRadiusValue");
 
         if (borderWidthLabel) {
-            borderWidthLabel.textContent = `${linkBorderWidth.value}px`;
+            borderWidthLabel.textContent =
+                `${linkBorderWidth.value}px`;
         }
 
         if (borderRadiusLabel) {
-            borderRadiusLabel.textContent = `${linkBorderRadius.value}px`;
+            borderRadiusLabel.textContent =
+                `${linkBorderRadius.value}px`;
         }
 
         console.log("Appearance loaded successfully:", appearance);
 
     } catch (error) {
         console.error("Load Appearance Error:", error);
-        showToast("Unable to load saved appearance.");
+
+        showToast(error.message || "Unable to load saved appearance.");
     }
 }
 saveAppearanceButton.addEventListener("click", async () => {
