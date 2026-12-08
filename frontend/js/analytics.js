@@ -26,18 +26,19 @@ const viewInsightsButton = document.getElementById("viewInsightsButton");
 // =========================================
 
 async function getVisitorId() {
+    // Check if there is an authenticated Supabase user
     const { data: { session }, error } = await supa.auth.getSession();
 
     if (error) {
         console.error("Error getting session:", error);
     }
 
-    // Logged-in user
+    // Logged-in user: use their Supabase UUID
     if (session?.user?.id) {
         return session.user.id;
     }
 
-    // Anonymous visitor
+    // Anonymous visitor: use sessionStorage
     let visitorId = sessionStorage.getItem("biolink_visitor_id");
 
     if (!visitorId) {
@@ -47,6 +48,7 @@ async function getVisitorId() {
 
     return visitorId;
 }
+
 // =========================================
 // RECORD ANALYTICS EVENT
 // =========================================
