@@ -92,14 +92,16 @@ let bioLinkID = null
 let editingSocialId = null
 let socialDBType = null
 let userId = null
+const otherLinks = [];
+const socialLinks = [];
 async function initializePage() {
     if (!userData) {
         showPageError()
     }
     userId = userData.userId;
     bioLinkID = userData.bioLink?.id ?? null;
-    const otherLinks = [];
-    const socialLinks = [];
+    
+    
     userData.links.forEach(link => {
         if (link.type === "Social") {
             socialLinks.push(link);
@@ -793,6 +795,12 @@ export async function renderSingleLink(link) {
         const button = linkItem.querySelector(".feature-link-button");
         button.disabled = true;
         const success = await toggleFeaturedLink(link);
+        if (success) {
+            otherLinks.push(link)
+            renderLinks(otherLinks);
+        } else {
+            button.disabled = false;
+        }
     });
     builderLinks.appendChild(linkItem);
     renderPreviewLink(link, previewLinks);
