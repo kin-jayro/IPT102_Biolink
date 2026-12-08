@@ -795,7 +795,7 @@ export async function renderSingleLink(link) {
         button.disabled = true;
         const success = await toggleFeaturedLink(link);
         if (success) {
-            renderLinks(linksURL);
+            renderLinks(link);
         } else {
             button.disabled = false;
         }
