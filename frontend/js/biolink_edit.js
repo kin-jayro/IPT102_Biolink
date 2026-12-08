@@ -1032,6 +1032,58 @@ linkForm.addEventListener("submit", async function (event) {
 saveBioLinkButton.addEventListener("click", async function () {
     await updateBiolink(userId)
 })
+async function deleteLinkFromDB() {
+    if (!pendingDeleteId) {
+        throw new Error("No link selected for deletion.");
+    }
+
+    const { data, error } = await supa
+        .from("links")
+        .delete()
+        .eq("id", pendingDeleteId)
+        .select();
+
+    if (error) {
+        console.error("Link delete error:", error);
+        throw error;
+    }
+    if (!data || data.length === 0) {
+        throw new Error("No record was deleted. Check your account permissions and row-level security policies.");
+    }
+    return data[0];
+}
+
+export function removeLinkFromUI(id) {
+    previewSocials.querySelector(`[data-link-id="${id}"]`)?.remove();
+    previewLinks.querySelector(`[data-link-id="${id}"]`)?.remove();
+}
+
+confirmDeleteButton.addEventListener("click", async function () {
+    const id = pendingDeleteId;
+
+    confirmDeleteButton.disabled = true;
+    confirmDeleteButton.textContent = "Removing...";
+
+    try {
+        await deleteLinkFromDB();
+        closeDeleteModal();
+
+    } catch (error) {
+        console.error("Unable to remove link:", error);
+        showToast("Unable to remove link. Please try again.");
+    } finally {
+        confirmDeleteButton.disabled = false;
+        confirmDeleteButton.textContent = "Remove";
+    }
+});
+
+cancelDeleteButton.addEventListener("click", closeDeleteModal);
+closeDeleteButton.addEventListener("click", closeDeleteModal);
+deleteModalOverlay.addEventListener("click", function (event) {
+    if (event.target === deleteModalOverlay) {
+        closeDeleteModal();
+    }
+});
 
 function openEditSocialModal(social) {
     // Remember which database row is being edited
@@ -1086,60 +1138,6 @@ function closeDeleteModal() {
     pendingDeleteType = null;
     deleteModalOverlay.classList.remove("active");
 }
-
-async function deleteLinkFromDB() {
-    if (!pendingDeleteId) {
-        throw new Error("No link selected for deletion.");
-    }
-
-    const { data, error } = await supa
-        .from("links")
-        .delete()
-        .eq("id", pendingDeleteId)
-        .select();
-
-    if (error) {
-        console.error("Link delete error:", error);
-        throw error;
-    }
-    if (!data || data.length === 0) {
-        throw new Error("No record was deleted. Check your account permissions and row-level security policies.");
-    }
-    return data[0];
-}
-
-export function removeLinkFromUI(id) {
-    previewSocials.querySelector(`[data-link-id="${id}"]`)?.remove();
-    previewLinks.querySelector(`[data-link-id="${id}"]`)?.remove();
-}
-
-confirmDeleteButton.addEventListener("click", async function () {
-    const id = pendingDeleteId;
-
-    confirmDeleteButton.disabled = true;
-    confirmDeleteButton.textContent = "Removing...";
-
-    try {
-        await deleteLinkFromDB();
-        closeDeleteModal();
-
-    } catch (error) {
-        console.error("Unable to remove link:", error);
-        showToast("Unable to remove link. Please try again.");
-    } finally {
-        confirmDeleteButton.disabled = false;
-        confirmDeleteButton.textContent = "Remove";
-    }
-});
-
-cancelDeleteButton.addEventListener("click", closeDeleteModal);
-closeDeleteButton.addEventListener("click", closeDeleteModal);
-deleteModalOverlay.addEventListener("click", function (event) {
-    if (event.target === deleteModalOverlay) {
-        closeDeleteModal();
-    }
-});
-
 export function detectSocialPlatform(link) {
     try {
         const input = (link || "").trim();
