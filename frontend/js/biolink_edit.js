@@ -93,14 +93,14 @@ let editingSocialId = null
 let socialDBType = null
 let userId = null
 const otherLinks = [];
-const socialLinks = [];
 async function initializePage() {
     if (!userData) {
         showPageError()
     }
     userId = userData.userId;
     bioLinkID = userData.bioLink?.id ?? null;
-    
+    const socialLinks = [];
+
     
     userData.links.forEach(link => {
         if (link.type === "Social") {
