@@ -25,7 +25,19 @@ const viewInsightsButton = document.getElementById("viewInsightsButton");
 // VISITOR IDENTIFICATION
 // =========================================
 
-function getVisitorId() {
+async function getVisitorId() {
+    const { data: { session }, error } = await supa.auth.getSession();
+
+    if (error) {
+        console.error("Error getting session:", error);
+    }
+
+    // Logged-in user
+    if (session?.user?.id) {
+        return session.user.id;
+    }
+
+    // Anonymous visitor
     let visitorId = sessionStorage.getItem("biolink_visitor_id");
 
     if (!visitorId) {
@@ -35,7 +47,6 @@ function getVisitorId() {
 
     return visitorId;
 }
-
 // =========================================
 // RECORD ANALYTICS EVENT
 // =========================================
