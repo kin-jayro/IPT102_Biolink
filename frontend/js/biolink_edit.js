@@ -793,11 +793,6 @@ export async function renderSingleLink(link) {
         const button = linkItem.querySelector(".feature-link-button");
         button.disabled = true;
         const success = await toggleFeaturedLink(link);
-        if (success) {
-            renderLinks(link);
-        } else {
-            button.disabled = false;
-        }
     });
     builderLinks.appendChild(linkItem);
     renderPreviewLink(link, previewLinks);
