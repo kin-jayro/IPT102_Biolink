@@ -722,7 +722,6 @@ function renderPreviewLink(link, container) {
     }
     return renderNormalLink(link, platform, container);
 }
-
 async function toggleFeaturedLink(link) {
     const shouldFeature = !link.is_featured;
     let featuredOrder = 0;
@@ -753,7 +752,7 @@ async function toggleFeaturedLink(link) {
         return false;
     }
     link.is_featured = shouldFeature;
-    link.featured_order = featuredOrder;
+    link.featured_order = featuredOrder
     return true;
 }
 export async function renderSingleLink(link) {
