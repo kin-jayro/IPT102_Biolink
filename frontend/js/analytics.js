@@ -67,7 +67,7 @@ async function recordAnalyticsEvent({
                 bio_link_id: bioLinkId,
                 link_id: linkId,
                 event_type: eventType,
-                visitor_id: getVisitorId()
+                visitor_id: await getVisitorId()
             });
 
         if (error) {
